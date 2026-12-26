@@ -89,8 +89,8 @@ A minimax opponent that searches four moves ahead, written in Python with Pygame
 
 | Measure | Value |
 |---|---|
-| Contributions, last 12 months | 21 |
-| Contributions, all time | 44 |
+| Contributions, last 12 months | 23 |
+| Contributions, all time | 46 |
 | Current streak | 1 |
 | Longest streak | 3 |
 | Public repositories | 8 |
