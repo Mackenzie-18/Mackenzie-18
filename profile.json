@@ -17,7 +17,7 @@
       "title": "f22-raptor",
       "text": "An interactive F-22A for the browser. No imported 3D models: every panel, tyre and flame is generated in JavaScript, then measured against published dimensions. Built with a team of AI coding agents working to a written contract.",
       "tags": ["JavaScript", "Three.js", "WebGL"],
-      "live": "",
+      "live": "https://mackenzie-18.github.io/f22-raptor/",
       "card": "photos",
       "photos": [["sunset", "Runway at sunset"], ["night", "Ramp in rain at night"], ["hard-turn", "Hard turn at altitude"], ["cockpit", "Cockpit, canopy open"]],
       "facts": [["567,810", "triangles"], ["167", "closed solid parts"], ["0", "imported models"]]
