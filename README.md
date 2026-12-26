@@ -86,6 +86,10 @@ class Mackenzie:
 ## Recent activity
 
 <!-- ACTIVITY:START (automatic, edits here are overwritten) -->
+- Last pushed to [Null-Delusions](https://github.com/Mackenzie-18/Null-Delusions) · 16 Sep 2026
+- Last pushed to [devjams-demo](https://github.com/Mackenzie-18/devjams-demo) · 26 Aug 2026
+- Last pushed to [My-Personal-Website](https://github.com/Mackenzie-18/My-Personal-Website) · 22 Oct 2020
+- Last pushed to [Python-Chatbot](https://github.com/Mackenzie-18/Python-Chatbot) · 20 Oct 2020
 <!-- ACTIVITY:END -->
 
 <!-- BLOG:START (automatic, appears once you set blog_feed in profile.json) -->
@@ -106,6 +110,21 @@ class Mackenzie:
 <details>
 <summary><b>Stats as text</b></summary>
 <!-- STATS:START (automatic, edits here are overwritten) -->
+
+| Stat | Value |
+|---|---|
+| Contributions, last 12 months | 6 |
+| Contributions, all time | 29 |
+| Current streak | 1 |
+| Longest streak | 3 |
+| Public repositories | 8 |
+| Stars | 0 |
+| Python | 44.6% of public code |
+| HTML | 41.0% of public code |
+| CSS | 11.1% of public code |
+| JavaScript | 0.8% of public code |
+| Other | 2.6% of public code |
+
 <!-- STATS:END -->
 </details>
 
@@ -127,6 +146,7 @@ A small Python script in this repository redraws the images and activity list ev
 <div align="center">
 
 <!-- UPDATED:START (automatic) -->
+<sub>Last updated 26 Dec 2026 by GitHub Actions</sub>
 <!-- UPDATED:END -->
 
 </div>
