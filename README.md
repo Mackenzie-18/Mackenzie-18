@@ -48,18 +48,9 @@ class Mackenzie:
 ## Featured projects
 
 <p align="center">
-<a href="https://github.com/Mackenzie-18/Null-Delusions"><picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/project-1-dark.svg">
-    <img src="./assets/project-1-light.svg" width="268" alt="Null-Delusions: a local chat app that puts a strict anti-hallucination prompt in front of Gemini">
-  </picture></a>
-<a href="https://github.com/Mackenzie-18/Checkers-by-Dev18"><picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/project-2-dark.svg">
-    <img src="./assets/project-2-light.svg" width="268" alt="Checkers-by-Dev18: checkers in Pygame with a minimax computer opponent">
-  </picture></a>
-<a href="https://github.com/Mackenzie-18/Python-Chatbot"><picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/project-3-dark.svg">
-    <img src="./assets/project-3-light.svg" width="268" alt="Python-Chatbot: an early Python chatbot from 2020">
-  </picture></a>
+<a href="https://github.com/Mackenzie-18/Null-Delusions"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/project-1-dark.svg"><img src="./assets/project-1-light.svg" width="268" alt="Null-Delusions: a local chat app that puts a strict anti-hallucination prompt in front of Gemini"></picture></a>
+<a href="https://github.com/Mackenzie-18/Checkers-by-Dev18"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/project-2-dark.svg"><img src="./assets/project-2-light.svg" width="268" alt="Checkers-by-Dev18: checkers in Pygame with a minimax computer opponent"></picture></a>
+<a href="https://github.com/Mackenzie-18/Python-Chatbot"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/project-3-dark.svg"><img src="./assets/project-3-light.svg" width="268" alt="Python-Chatbot: an early Python chatbot from 2020"></picture></a>
 </p>
 
 <!-- ===== STATS, STREAK AND SNAKE: automatic, nothing to edit ===== -->
