@@ -1,71 +1,57 @@
 {
   "username": "Mackenzie-18",
   "name": "Mackenzie Fernandes",
-  "role": "Python & JavaScript developer · 3D, AI and web",
-  "typing_lines": [
-    "Zero rizz.",
-    "100% spaghetti code.",
-    "In a toxic situationship with regex."
-  ],
-  "tech": [
-    { "label": "Python", "icon": "python" },
-    { "label": "JavaScript", "icon": "javascript" },
-    { "label": "Three.js", "icon": "threedotjs" },
-    { "label": "WebGL", "icon": "webgl" },
-    { "label": "FastAPI", "icon": "fastapi" },
-    { "label": "Gemini API", "icon": "googlegemini" },
-    { "label": "Pygame", "icon": "" },
-    { "label": "HTML", "icon": "html5" },
-    { "label": "CSS", "icon": "css" }
-  ],
+  "role": "Software developer",
+  "focus": "3D graphics, AI tools and web apps",
+  "intro": "I build 3D graphics for the browser, tools around AI models, and the interfaces people use them through.",
+  "website": "https://mackenzie-18.github.io/Mackenzie-18/",
   "contacts": [
-    { "label": "Instagram", "icon": "instagram" }
+    { "label": "Email", "text": "", "url": "" },
+    { "label": "LinkedIn", "text": "", "url": "" },
+    { "label": "Résumé", "text": "", "url": "" },
+    { "label": "Instagram", "text": "ken18zzz", "url": "https://www.instagram.com/ken18zzz/" }
   ],
   "projects": [
     {
       "repo": "f22-raptor",
-      "text": "An F-22 you can fly in the browser. Every panel is generated in code.",
-      "tags": "JavaScript · Three.js · WebGL",
-      "peek": "f22-raptor.jpg",
-      "wide": true
+      "title": "f22-raptor",
+      "text": "An interactive F-22A for the browser. No imported 3D models: every panel, tyre and flame is generated in JavaScript, then measured against published dimensions. Built with a team of AI coding agents working to a written contract.",
+      "tags": ["JavaScript", "Three.js", "WebGL"],
+      "live": "",
+      "card": "photos",
+      "photos": [["sunset", "Runway at sunset"], ["night", "Ramp in rain at night"], ["hard-turn", "Hard turn at altitude"], ["cockpit", "Cockpit, canopy open"]],
+      "facts": [["567,810", "triangles"], ["167", "closed solid parts"], ["0", "imported models"]]
     },
     {
       "repo": "Null-Delusions",
-      "text": "Gemini chat with a strict \"don't hallucinate\" prompt.",
-      "tags": "Python · FastAPI · Gemini API",
-      "peek": "null-delusions.jpg"
+      "title": "Null-Delusions",
+      "text": "A chat app that checks an AI model before trusting it. Code in a reply is parsed, failures are sent back, and answers that can be calculated are calculated. I made the interface; server and prompt by [dakshraheja123](https://github.com/dakshraheja123).",
+      "tags": ["Python", "FastAPI", "Gemini API"],
+      "live": "",
+      "card": "pipeline"
     },
     {
       "repo": "Checkers-by-Dev18",
-      "text": "Checkers against a minimax opponent.",
-      "tags": "Python · Pygame",
-      "peek": "checkers-by-dev18.svg"
-    },
-    {
-      "repo": "Python-Chatbot",
-      "text": "A talking chatbot from 2020.",
-      "tags": "Python",
-      "peek": "python-chatbot.svg"
-    },
-    {
-      "repo": "Password-Generators",
-      "text": "Random passwords of any length.",
-      "tags": "Python",
-      "peek": "password-generators.svg"
-    },
-    {
-      "repo": "Algorithms-etc",
-      "text": "Sorting and searching practice.",
-      "tags": "Python",
-      "peek": "algorithms-etc.svg"
-    },
-    {
-      "repo": "My-Personal-Website",
-      "text": "An early landing page experiment.",
-      "tags": "HTML · CSS · JavaScript",
-      "peek": "my-personal-website.jpg"
+      "title": "Checkers engine",
+      "text": "A minimax opponent that searches four moves ahead, written in Python with Pygame. [Play it in the browser](https://mackenzie-18.github.io/Mackenzie-18/#p3), with a live count of every position it evaluates.",
+      "tags": ["Python", "Pygame"],
+      "live": "",
+      "card": "tree"
     }
   ],
-  "chart_languages": ["Python", "HTML", "CSS", "JavaScript"],
+  "earlier": [
+    { "repo": "Python-Chatbot", "text": "A talking command-line chatbot.", "tags": "Python", "year": 2020 },
+    { "repo": "Password-Generators", "text": "Random passwords of any length.", "tags": "Python", "year": 2020 },
+    { "repo": "Algorithms-etc", "text": "Sorting, searching and file handling practice.", "tags": "Python", "year": 2020 },
+    { "repo": "My-Personal-Website", "text": "A first landing page.", "tags": "HTML, CSS and JavaScript", "year": 2020 }
+  ],
+  "toolkit": [
+    { "area": "3D graphics", "tools": "Three.js, WebGL", "used": "f22-raptor, and the model viewer on my site" },
+    { "area": "Interfaces", "tools": "JavaScript, HTML, CSS", "used": "Null-Delusions, f22-raptor, my site" },
+    { "area": "Servers and AI", "tools": "Python, FastAPI, Gemini API", "used": "Null-Delusions" },
+    { "area": "Algorithms", "tools": "Python, Pygame", "used": "Checkers engine" },
+    { "area": "Automation", "tools": "Git, GitHub Actions", "used": "This profile, tested and rebuilt daily" }
+  ],
+  "chart_languages": ["JavaScript", "HTML", "Python", "CSS"],
   "blog_feed": ""
 }

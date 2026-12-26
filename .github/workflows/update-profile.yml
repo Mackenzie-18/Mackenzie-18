@@ -8,7 +8,6 @@ on:
     paths:
       - profile.json
       - scripts/**
-      - docs/peek/**
       - .github/workflows/update-profile.yml
 
 permissions: {}                # nothing by default; the job asks for what it needs
@@ -24,6 +23,9 @@ jobs:
       contents: write          # needed to save the new images in this repository
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Test the generator
+        run: python3 scripts/test_update_profile.py
 
       - name: Rebuild images and README sections
         env:

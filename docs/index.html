@@ -1,88 +1,197 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://raw.githubusercontent.com; base-uri 'none'; form-action 'none'">
-<title>Mackenzie Fernandes</title>
-<meta name="description" content="Projects by Mackenzie Fernandes: 3D, AI and web.">
-<meta name="color-scheme" content="dark light">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%238b5cf6'/%3E%3Cellipse cx='11' cy='10' rx='5' ry='3' fill='%23fff' opacity='.8'/%3E%3C/svg%3E">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Mackenzie Fernandes, software developer</title>
+<meta name="description" content="Software developer building 3D graphics, AI tools and web apps. Selected work: a procedural F-22 in Three.js, a guarded AI chat, and a minimax checkers engine.">
+<meta name="theme-color" content="#0c0e10">
+<link rel="canonical" href="https://mackenzie-18.github.io/Mackenzie-18/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mackenzie-18.github.io/Mackenzie-18/">
+<meta property="og:title" content="Mackenzie Fernandes, software developer">
+<meta property="og:description" content="3D graphics, AI tools and web apps, with projects you can try on the page.">
+<meta property="og:image" content="https://mackenzie-18.github.io/Mackenzie-18/img/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230c0e10'/%3E%3Cpath d='M7 23V9l9 9 9-9v14' fill='none' stroke='%23ff7a3d' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Mackenzie Fernandes","jobTitle":"Software developer","url":"https://mackenzie-18.github.io/Mackenzie-18/","sameAs":["https://github.com/Mackenzie-18"],"knowsAbout":["Python","JavaScript","Three.js","WebGL","FastAPI","Gemini API"]}
+</script>
+<script src="viewer.js" defer></script>
 <script src="app.js" defer></script>
 </head>
 <body>
-<!-- The lens used by the dock and pills. Browsers without support show plain frosted glass. -->
-<svg width="0" height="0" aria-hidden="true" class="defs"><filter id="lens" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".012 .018" numOctaves="1" seed="4" result="n"/><feGaussianBlur in="n" stdDeviation="2" result="m"/><feDisplacementMap in="SourceGraphic" in2="m" scale="46" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
-<div class="sky" aria-hidden="true"><i></i><i></i><i></i></div>
-<canvas id="trail" aria-hidden="true"></canvas>
+<a class="skip" href="#work">Skip to work</a>
 
-<main>
-  <header id="top" class="hero">
-    <canvas id="drops" aria-hidden="true"></canvas>
-    <h1>Mackenzie Fernandes</h1>
-    <p id="role">Python &amp; JavaScript developer · 3D, AI and web</p>
-  </header>
+<header class="bar">
+  <a class="brand" href="#top">Mackenzie Fernandes</a>
+  <nav aria-label="Sections">
+    <a href="#work">Work</a>
+    <a href="#toolkit">Toolkit</a>
+    <a href="#activity">Activity</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <button id="theme" class="quiet" type="button">Light</button>
+</header>
 
-  <section id="projects" aria-labelledby="h-projects">
-    <h2 id="h-projects">Projects</h2>
-    <!-- 03 Bubble multi-select -->
-    <div class="bubbles" id="bubbles" role="group" aria-label="Filter projects by technology"></div>
-    <div class="grid" id="grid"></div>
-    <p class="hint" id="count" aria-live="polite"></p>
-  </section>
+<main id="top">
 
-  <section id="activity" aria-labelledby="h-activity">
-    <h2 id="h-activity">Activity</h2>
-    <div class="glass board">
-      <canvas id="skyline" tabindex="0" role="img" aria-label="3D contribution calendar. Use the left and right arrow keys to turn it."></canvas>
-      <div class="tip" id="tip" hidden></div>
-      <dl class="stats" id="stats"></dl>
-      <!-- 02 Slingshot refresh -->
-      <div class="sling" id="sling">
-        <svg viewBox="-100 0 200 150" aria-hidden="true"><path id="band" d="M-70 14Q0 14 70 14"/><circle cx="-70" cy="14" r="5"/><circle cx="70" cy="14" r="5"/></svg>
-        <button id="knob" type="button" aria-label="Refresh activity"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12a7 7 0 1 1-2.2-5.1M19 4v4h-4"/></svg></button>
+<!-- ============ INTRO: edit your own words here ============ -->
+<section class="hero" aria-labelledby="name">
+  <div class="intro">
+    <h1 id="name">Mackenzie <br>Fernandes</h1>
+    <p class="lead">Software developer. I build 3D graphics for the browser, tools around AI models, and the interfaces people use them through.</p>
+    <p class="go"><a class="button" href="#work">See the work</a> <a class="link" href="https://github.com/Mackenzie-18">GitHub profile</a></p>
+  </div>
+
+  <figure class="stage" id="stage">
+    <canvas id="jet" tabindex="0" role="img" aria-label="Line model of an F-22 from the f22-raptor project. Drag, or use the arrow keys, to turn it."></canvas>
+    <div id="marks" aria-hidden="true"></div>
+    <img class="fallback" src="img/how-it-is-built.jpg" alt="The F-22 model shown as wireframe, clay and finished paint" hidden>
+    <figcaption>
+      <div class="views" role="group" aria-label="Camera">
+        <button type="button" data-view="free" aria-pressed="true">Free</button>
+        <button type="button" data-view="top" aria-pressed="false">Top</button>
+        <button type="button" data-view="side" aria-pressed="false">Side</button>
+        <button type="button" data-view="front" aria-pressed="false">Front</button>
       </div>
-      <p class="hint" id="fresh" aria-live="polite">Pull down and let go to refresh</p>
-    </div>
-  </section>
+      <label class="slide">Take apart <input id="explode" type="range" min="0" max="100" value="0"></label>
+      <button type="button" id="spin" class="quiet" aria-pressed="true">Pause</button>
+    </figcaption>
+    <p class="note">Geometry exported from <a href="https://github.com/Mackenzie-18/f22-raptor">f22-raptor</a>, simplified for this page. Drag to turn it.</p>
+  </figure>
+</section>
 
-  <section id="settings" aria-labelledby="h-settings">
-    <h2 id="h-settings">Feel</h2>
-    <div class="glass panel">
-      <!-- 06 Jelly toggle -->
-      <div class="row"><span id="l-theme">Light mode</span><button id="theme" class="jelly" type="button" role="switch" aria-checked="false" aria-labelledby="l-theme"><i></i></button></div>
-      <!-- 07 Squeeze volume slider -->
-      <div class="row"><label for="volume">Sound</label><div class="squeeze" id="squeeze"><div class="fill"></div><input id="volume" type="range" min="0" max="100" value="0" step="1"></div></div>
-      <!-- 08 Plush rating pills -->
-      <fieldset class="row"><legend>Rate this page</legend><div class="plush" id="plush"></div></fieldset>
-      <p class="hint" id="rated" aria-live="polite">Your rating stays in this browser.</p>
-    </div>
-  </section>
+<!-- ============ PROJECT 1 ============ -->
+<section class="project" id="work" aria-labelledby="p1">
+  <div class="head">
+    <h2 id="p1">f22-raptor</h2>
+    <p>An interactive F-22A for the browser. No imported 3D models: every panel, tyre and flame is generated in JavaScript.</p>
+    <p class="tags">JavaScript, Three.js, WebGL</p>
+    <p class="go" data-project="f22-raptor"><a class="link" href="https://github.com/Mackenzie-18/f22-raptor">Source code</a></p>
+  </div>
 
-  <section id="contact" aria-labelledby="h-contact">
-    <h2 id="h-contact">Say hi</h2>
-    <!-- 01 Inflate to confirm -->
-    <div class="contact"><button id="inflate" type="button" class="glass"><span class="air"></span><b>Hold to open GitHub</b></button>
-    <a class="glass pill" href="https://www.instagram.com/ken18zzz/" rel="noopener">Instagram</a></div>
-  </section>
-  <noscript><p class="hint">This page needs JavaScript. See the projects on <a href="https://github.com/Mackenzie-18">GitHub</a>.</p></noscript>
+  <div class="scenes">
+    <div class="frame"><img id="scene" src="img/sunset.jpg" width="1280" height="720" alt="Rear view on the runway at sunset with afterburner"></div>
+    <div class="tabs" role="group" aria-label="Scene">
+      <button type="button" data-img="sunset" aria-pressed="true">Runway</button>
+      <button type="button" data-img="night" aria-pressed="false">Night rain</button>
+      <button type="button" data-img="hard-turn" aria-pressed="false">Altitude</button>
+      <button type="button" data-img="hangar" aria-pressed="false">Hangar</button>
+      <button type="button" data-img="cockpit" aria-pressed="false">Cockpit</button>
+      <button type="button" data-img="weapon-bays" aria-pressed="false">Weapon bays</button>
+      <button type="button" data-img="how-it-is-built" aria-pressed="false">Construction</button>
+    </div>
+  </div>
+
+  <div class="columns">
+    <div>
+      <h3>Measured against the real aircraft</h3>
+      <table>
+        <thead><tr><th scope="col">Dimension</th><th scope="col">Published</th><th scope="col">Model</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Length</th><td>18.92 m</td><td>18.920 m</td></tr>
+          <tr><th scope="row">Wingspan</th><td>13.56 m</td><td>13.560 m</td></tr>
+          <tr><th scope="row">Height</th><td>5.08 m</td><td>5.094 m</td></tr>
+          <tr><th scope="row">Wing sweep</th><td>42°</td><td>42.001°</td></tr>
+          <tr class="off"><th scope="row">Wing droop</th><td>3.25°</td><td>2.385°, too flat</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div>
+      <h3>Reviewed until the faults were gone</h3>
+      <p>Built with a team of AI coding agents working to a written contract: one owner per file, one frozen reference sheet, and repeated reviews against photographs.</p>
+      <figure class="rounds">
+        <figcaption>Major faults found in each review round</figcaption>
+        <ol id="rounds"><li data-n="12">1</li><li data-n="6">2</li><li data-n="2">3</li><li data-n="0">4</li><li data-n="1">5</li><li data-n="0">6</li></ol>
+      </figure>
+    </div>
+    <dl class="facts">
+      <div><dt>Triangles</dt><dd>567,810</dd></div>
+      <div><dt>Closed solid parts</dt><dd>167</dd></div>
+      <div><dt>Frame rate, integrated graphics</dt><dd>43 to 60 fps</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- ============ PROJECT 2 ============ -->
+<section class="project" aria-labelledby="p2">
+  <div class="head">
+    <h2 id="p2">Null-Delusions</h2>
+    <p>A chat app that checks an AI model before trusting it. Code is parsed, failures are sent back, and answers that can be calculated are calculated.</p>
+    <p class="tags">Python, FastAPI, Gemini API</p>
+    <p class="credit">I made the interface. Server and prompt by <a href="https://github.com/dakshraheja123">dakshraheja123</a>.</p>
+    <p class="go" data-project="Null-Delusions"><a class="link" href="https://github.com/Mackenzie-18/Null-Delusions">Source code</a></p>
+  </div>
+  <div class="trace">
+    <p class="ask">Follow a message through the server:</p>
+    <div class="tabs" role="group" aria-label="Example message">
+      <button type="button" data-case="count" aria-pressed="true">“How many months contain the letter L?”</button>
+      <button type="button" data-case="broken" aria-pressed="false">The model returns broken code</button>
+      <button type="button" data-case="code" aria-pressed="false">“Write a function to reverse a string”</button>
+    </div>
+    <ol id="trace" aria-live="polite"></ol>
+    <p class="note">A walkthrough of the logic in <a href="https://github.com/Mackenzie-18/Null-Delusions/blob/master/main.py">main.py</a>. No AI model runs on this page.</p>
+  </div>
+</section>
+
+<!-- ============ PROJECT 3 ============ -->
+<section class="project" aria-labelledby="p3">
+  <div class="head">
+    <h2 id="p3">Checkers engine</h2>
+    <p>A minimax opponent that searches four moves ahead. The original is a Pygame app; this is the same search in JavaScript, and you can play it here.</p>
+    <p class="tags">Python, Pygame</p>
+    <p class="go" data-project="Checkers-by-Dev18"><a class="link" href="https://github.com/Mackenzie-18/Checkers-by-Dev18">Source code</a></p>
+  </div>
+  <div class="game">
+    <div id="board" role="grid" aria-label="Checkers board. You play the light pieces from the bottom."></div>
+    <div class="panel">
+      <p id="turn" aria-live="polite">Your move. Pick a light piece.</p>
+      <dl class="facts">
+        <div><dt>Positions evaluated</dt><dd id="nodes">0</dd></div>
+        <div><dt>Thinking time</dt><dd id="ms">0 ms</dd></div>
+        <div><dt>Engine’s score</dt><dd id="score">0</dd></div>
+      </dl>
+      <label class="slide">Search depth <input id="depth" type="range" min="1" max="6" value="4"> <output id="depthOut">4</output></label>
+      <label class="check"><input id="prune" type="checkbox" checked> Alpha-beta pruning</label>
+      <p class="note">Turn pruning off to see how many positions it saves. The move stays the same. This version also corrects how the original counts kings.</p>
+      <button type="button" id="again" class="quiet">New game</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EARLIER WORK ============ -->
+<section class="project slim" aria-labelledby="p4">
+  <h2 id="p4">Earlier work</h2>
+  <ul class="list" id="earlier"></ul>
+</section>
+
+<!-- ============ TOOLKIT: comes from profile.json ============ -->
+<section class="project slim" id="toolkit" aria-labelledby="t1">
+  <h2 id="t1">Toolkit</h2>
+  <p class="sub">Each tool is listed with the project that uses it.</p>
+  <table class="kit"><tbody id="kit"></tbody></table>
+</section>
+
+<!-- ============ ACTIVITY: automatic ============ -->
+<section class="project slim" id="activity" aria-labelledby="a1">
+  <h2 id="a1">Activity</h2>
+  <p class="sub" id="actText"></p>
+  <div class="cal" id="cal" role="img"></div>
+</section>
+
+<!-- ============ CONTACT: links come from profile.json ============ -->
+<section class="project slim contact" id="contact" aria-labelledby="c1">
+  <h2 id="c1">Contact</h2>
+  <ul class="list" id="contacts"><li class="paper"><a href="https://mackenzie-18.github.io/Mackenzie-18/">Portfolio</a><span>Interactive version of this page</span></li><li><a href="https://github.com/Mackenzie-18">GitHub</a><span>Mackenzie-18</span></li></ul>
+  <button type="button" id="print" class="quiet">Save as PDF</button>
+</section>
 </main>
 
-<!-- 09 Bouncy cart pill -->
-<div class="cart" id="cart" hidden>
-  <div class="glass list" id="cartlist" hidden></div>
-  <button class="glass lens pill" id="cartpill" type="button" aria-expanded="false" aria-controls="cartlist"></button>
-</div>
-<div class="toast glass" id="toast" role="status" hidden><span></span><button type="button">Undo</button></div>
-
-<!-- 04 Squishy dock -->
-<nav class="dock glass lens" id="dock" aria-label="Page sections">
-  <a href="#top" aria-label="Top"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg></a>
-  <a href="#projects" aria-label="Projects"><svg viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg></a>
-  <a href="#activity" aria-label="Activity"><svg viewBox="0 0 24 24"><path d="M5 20v-7M12 20V4M19 20v-10"/></svg></a>
-  <a href="#settings" aria-label="Feel"><svg viewBox="0 0 24 24"><path d="M4 8h9M17 8h3M4 16h3M11 16h9"/><circle cx="15" cy="8" r="2"/><circle cx="9" cy="16" r="2"/></svg></a>
-  <a href="#contact" aria-label="Contact"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H10l-5 4v-4H4z"/></svg></a>
-</nav>
+<footer>Hand-written HTML, CSS and JavaScript, no libraries. <a href="https://github.com/Mackenzie-18/Mackenzie-18">Source</a>. <span id="updated"></span></footer>
 </body>
 </html>

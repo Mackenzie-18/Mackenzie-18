@@ -13,7 +13,6 @@ import json
 import os
 import re
 import sys
-import textwrap
 import urllib.request
 import xml.etree.ElementTree as ET
 from html import escape
@@ -21,24 +20,15 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 ASSETS = ROOT / "assets"
+HEAD = "Bahnschrift,'DIN Alternate','Avenir Next Condensed','Roboto Condensed','Arial Narrow',sans-serif"
 SANS = "'Segoe UI',Ubuntu,'Helvetica Neue',Helvetica,Arial,sans-serif"
-MONO = "'Cascadia Code',Consolas,Menlo,'DejaVu Sans Mono',monospace"
 
+# Backgrounds stay transparent, so the images sit directly on GitHub's own page colour.
 THEMES = {
-    "dark": dict(
-        panel="#0e1322", edge="#2c3450", rim="#ffffff", sheen=".13", glow=".34", shade=".35",
-        ink="#f3f5ff", soft="#b4bdd6", link="#8fe3f5",
-        a="#22d3ee", b="#a78bfa", c="#f472b6", deep="#5b3fd1",
-        cells=["#242c44", "#1b7f95", "#12a3bf", "#22d3ee", "#a5f3fc"],
-        chart=["#338ced", "#e76624", "#00a888", "#d28e05"], other="#7d8797",
-    ),
-    "light": dict(
-        panel="#f4f6ff", edge="#cfd6ec", rim="#ffffff", sheen=".75", glow=".26", shade=".12",
-        ink="#141a2e", soft="#47516b", link="#0b6379",
-        a="#38bdf8", b="#8b5cf6", c="#f472b6", deep="#4c1d95",
-        cells=["#dde3f3", "#62c5da", "#2fb0ca", "#0e8aa5", "#0b5569"],
-        chart=["#257de0", "#f47230", "#00b894", "#f2a600"], other="#8b94a5",
-    ),
+    "dark": dict(ink="#eef1f3", soft="#9aa5af", line="#303840", empty="#1d2329", accent="#ff7a3d",
+                 chart=["#d28e05", "#e76624", "#338ced", "#00a888"], other="#7d8797"),
+    "light": dict(ink="#13181b", soft="#4c575f", line="#ccd4d9", empty="#e6eaec", accent="#c2440c",
+                  chart=["#b87900", "#e05c18", "#257de0", "#008a6f"], other="#76808f"),
 }
 
 
@@ -148,199 +138,130 @@ def text(x, y, value, size, fill, extra="", font=SANS):
             f'fill="{fill}" {extra}>{escape(str(value))}</text>')
 
 
-def glass(w, h, t, r=24, behind=""):
-    """A pane of glass: soft colour behind it, a frosted veil, a bright rim and a sheen."""
-    blur = max(18, min(w, h) * .22)
-    return (
-        f'<defs><clipPath id="p"><rect x="1" y="1" width="{w-2}" height="{h-2}" rx="{r}"/></clipPath>'
-        f'<filter id="b" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="{blur:.0f}"/></filter>'
-        f'<linearGradient id="r" x1="0" y1="0" x2="1" y2="1"><stop stop-color="{t["rim"]}" stop-opacity=".95"/>'
-        f'<stop offset=".35" stop-color="{t["rim"]}" stop-opacity=".18"/><stop offset=".7" stop-color="{t["rim"]}" stop-opacity=".12"/>'
-        f'<stop offset="1" stop-color="{t["rim"]}" stop-opacity=".7"/></linearGradient>'
-        f'<linearGradient id="s" x2="0" y2="1"><stop stop-color="#fff" stop-opacity="{t["sheen"]}"/>'
-        f'<stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>'
-        f'<g clip-path="url(#p)"><rect width="{w}" height="{h}" fill="{t["panel"]}"/>'
-        f'<g filter="url(#b)" opacity="{t["glow"]}"><circle cx="{w*.12:.0f}" cy="{h*.1:.0f}" r="{h*.45:.0f}" fill="{t["a"]}"/>'
-        f'<circle cx="{w*.9:.0f}" cy="{h*.95:.0f}" r="{h*.5:.0f}" fill="{t["b"]}"/>'
-        f'<circle cx="{w*.62:.0f}" cy="{-h*.1:.0f}" r="{h*.3:.0f}" fill="{t["c"]}"/></g>{behind}'
-        f'<rect width="{w}" height="{min(h*.5, 60):.0f}" fill="url(#s)"/></g>'
-        f'<rect x="1.5" y="1.5" width="{w-3}" height="{h-3}" rx="{r-.5}" fill="none" stroke="{t["edge"]}"/>'
-        f'<rect x="1.5" y="1.5" width="{w-3}" height="{h-3}" rx="{r-.5}" fill="none" stroke="url(#r)" stroke-width="1.5"/>')
-
-
 def draw_header(cfg, t):
-    """Animation 1 of 3: 3D glass drops drifting behind the name."""
-    drops = [(68, 58, 34, "a", 11), (738, 152, 42, "b", 14), (662, 40, 17, "c", 9), (112, 180, 22, "b", 12)]
-    defs = body = ""
-    for i, (x, y, r, k, secs) in enumerate(drops):
-        defs += (f'<radialGradient id="d{i}" cx=".34" cy=".28" r=".85"><stop stop-color="#fff" stop-opacity=".95"/>'
-                 f'<stop offset=".22" stop-color="{t[k]}" stop-opacity=".55"/><stop offset=".68" stop-color="{t[k]}" stop-opacity=".22"/>'
-                 f'<stop offset=".93" stop-color="{t[k]}" stop-opacity=".8"/><stop offset="1" stop-color="#fff" stop-opacity=".8"/></radialGradient>')
-        body += (f'<g class="d" style="animation-duration:{secs}s;animation-delay:-{i*3}s">'
-                 f'<ellipse cx="{x+4}" cy="{y+r*1.12:.0f}" rx="{r*.8:.0f}" ry="{r*.16:.0f}" fill="#000" opacity="{t["shade"]}"/>'
-                 f'<circle cx="{x}" cy="{y}" r="{r}" fill="url(#d{i})"/>'
-                 f'<ellipse cx="{x-r*.32:.1f}" cy="{y-r*.45:.1f}" rx="{r*.3:.1f}" ry="{r*.16:.1f}" fill="#fff" opacity=".85" '
-                 f'transform="rotate(-32 {x-r*.32:.1f} {y-r*.45:.1f})"/></g>')
-    fit = min(56, 1150 / max(1, len(cfg["name"])))
-    out = f"<defs>{defs}</defs>" + glass(800, 220, t, 32, body)
-    out += text(400, 116, cfg["name"], round(fit, 1), t["ink"], 'text-anchor="middle" font-weight="700" letter-spacing="-1"')
-    out += text(400, 152, cfg["role"], 20, t["soft"], 'text-anchor="middle"')
-    css = ("@media (prefers-reduced-motion:no-preference){.d{animation:f 12s ease-in-out infinite alternate}}"
-           "@keyframes f{from{transform:translate(-6px,8px)}to{transform:translate(9px,-10px)}}")
-    return svg(800, 220, f'{cfg["name"]}, {cfg["role"]}', out, css)
+    """Animation 1 of 3: the aircraft is drawn from nose to tail, once."""
+    art = json.loads((ROOT / "scripts" / "aircraft.json").read_text(encoding="utf-8"))
+    parts = ""
+    for i, (line, loft) in enumerate(zip(art["lines"], art["loft"])):
+        parts += f'<g class="d" style="animation-delay:{.2 + i * .09:.2f}s">'
+        parts += f'<path d="{loft}" stroke="{t["soft"]}" stroke-width=".55" opacity=".6"/>' if loft else ""
+        parts += (f'<path d="{line}" stroke-width=".85"/>' if line else "") + "</g>"
+    first, _, rest = cfg["name"].partition(" ")
+    size = min(66, 760 / max(len(first), len(rest), 1))
+    y = 112 if rest else 140
+    body = text(0, y, first, round(size, 1), t["ink"], 'font-weight="600" letter-spacing="-1.4"', HEAD)
+    if rest:
+        body += text(0, y + size * .98, rest, round(size, 1), t["ink"], 'font-weight="600" letter-spacing="-1.4"', HEAD)
+    body += text(2, y + size * .98 + 40, cfg["role"], 20, t["accent"], 'font-weight="600"')
+    body += text(2, y + size * .98 + 68, cfg["focus"], 20, t["soft"])
+    body += (f'<g transform="translate(388 14)" fill="none" stroke="{t["ink"]}" stroke-linejoin="round" '
+             f'stroke-linecap="round">{parts}</g>')
+    css = ("@media (prefers-reduced-motion:no-preference){.d{animation:d .7s ease-out backwards}}"
+           "@keyframes d{from{opacity:0}}")
+    return svg(860, 280, f'{cfg["name"]}, {cfg["role"]}: {cfg["focus"]}', body, css)
 
 
-def draw_typing(cfg, t):
-    """Animation 2 of 3: typed tagline."""
-    lines, cw, x0 = cfg["typing_lines"], 14.4, 46
-    width = round(x0 + cw * (max(map(len, lines)) + 2))
-    type_s, hold_s = 0.07, 1.8
-    total = sum(len(s) * type_s + hold_s for s in lines)
-    body, frames, cursor, clock = text(14, 38, ">", 24, t["b"], 'font-weight="700"', MONO), "", [], 0.0
-    pct = lambda s: f"{s / total * 100:.3f}%"
-    for li, line in enumerate(lines):
-        end = clock + len(line) * type_s + hold_s
-        cursor.append((clock, 0))
-        for ci, ch in enumerate(line):
-            on = clock + (ci + 1) * type_s
-            cursor.append((on, ci + 1))
-            if ch == " ":
-                continue
-            name = f"c{li}_{ci}"
-            frames += (f"@keyframes {name}{{0%{{opacity:0}}{pct(on)}{{opacity:1}}"
-                       f"{pct(end - 0.01)}{{opacity:0}}100%{{opacity:0}}}}")
-            body += text(round(x0 + ci * cw, 1), 38, ch, 24, t["ink"],
-                         f'class="{"c s" if li == 0 else "c"}" style="--n:{name}"', MONO)
-        clock = end
-    frames += "@keyframes k{" + "".join(
-        f"{pct(s)}{{transform:translateX({n * cw:.1f}px)}}" for s, n in cursor) + "}"
-    body += f'<rect class="k" x="{x0}" y="17" width="12" height="26" rx="2" fill="{t["a"]}"/>'
-    css = (".c{opacity:0}.s{opacity:1}"
-           f".k{{transform:translateX({len(lines[0]) * cw:.1f}px)}}"
-           "@media (prefers-reduced-motion:no-preference){"
-           f".c{{opacity:0;animation:var(--n) {total:.2f}s step-end infinite}}"
-           f".k{{animation:k {total:.2f}s step-end infinite}}}}" + frames)
-    return svg(width, 58, " ".join(lines), body, css)
+def draw_photos(p, t):
+    """Animation 2 of 3: real renders, one scene after another."""
+    shots, secs = p["photos"], 5
+    total, n = secs * len(shots), len(shots)
+    body = '<defs><clipPath id="c"><rect width="860" height="440" rx="6"/></clipPath></defs><g clip-path="url(#c)">'
+    for i, (name, label) in reversed(list(enumerate(shots))):
+        raw = (ROOT / "scripts" / "photos" / f"{Path(name).name}.jpg").read_bytes()
+        body += (f'<g class="s" style="animation-delay:{i * secs - total}s"><image width="860" height="484" y="-22" '
+                 f'href="data:image/jpeg;base64,{base64.b64encode(raw).decode()}"/>'
+                 f'<rect y="396" width="{34 + len(label) * 10.4:.0f}" height="44" fill="#0c0e10"/>'
+                 + text(16, 424, label, 19, "#eef1f3") + "</g>")
+    body += "</g>"
+    step = 860 / max(1, len(p["facts"]))
+    for i, (value, label) in enumerate(p["facts"]):
+        x = round(i * step, 1)
+        body += text(x, 492, value, 38, t["ink"], 'font-weight="600"', HEAD) + text(x, 520, label, 18, t["soft"])
+    on, fade = 100 / n, 100 * .7 / total
+    css = ("@media (prefers-reduced-motion:no-preference){"
+           f".s{{opacity:0;animation:s {total}s linear infinite}}}}"
+           f"@keyframes s{{0%{{opacity:0}}{fade:.2f}%,{on:.2f}%{{opacity:1}}{on + fade:.2f}%,100%{{opacity:0}}}}")
+    return svg(860, 530, f'{p["title"]}: ' + ", ".join(label for _, label in shots), body, css)
 
 
-def draw_tile(label, icon, icons, t):
-    body = glass(104, 104, t, 26)
-    if icon in icons:
-        body += f'<path transform="translate(33 20) scale(1.58)" fill="{t["ink"]}" d="{icons[icon]}"/>'
-    else:   # no logo available: a small game-pad drawn here
-        body += (f'<g fill="none" stroke="{t["ink"]}" stroke-width="3" stroke-linecap="round">'
-                 '<rect x="29" y="25" width="46" height="28" rx="13"/>'
-                 '<path d="M37 39h10M42 34v10M60 36h.1M66 42h.1"/></g>')
-    body += text(52, 84, label, 14.5, t["ink"], 'text-anchor="middle" font-weight="600"')
-    return svg(104, 104, label, body)
+def draw_pipeline(p, t):
+    """How a reply is checked before it is shown."""
+    steps = [("Message", "plus library facts"), ("Gemini", "writes a reply"), ("Syntax check", "code is parsed"),
+             ("Run", "10 second limit"), ("Answer", "calculated")]
+    w, gap, body = 148, 30, ""
+    line = f'fill="none" stroke="{t["soft"]}" stroke-width="1.6"'
+    for i, (name, note) in enumerate(steps):
+        x, hot = i * (w + gap), i in (2, 3)
+        body += (f'<rect x="{x + 1}" y="22" width="{w - 2}" height="86" rx="6" fill="none" '
+                 f'stroke="{t["accent"] if hot else t["line"]}" stroke-width="1.6"/>')
+        body += text(x + w / 2, 60, name, 20, t["ink"], 'text-anchor="middle" font-weight="600"')
+        body += text(x + w / 2, 86, note, 15.5, t["soft"], 'text-anchor="middle"')
+        if i:
+            body += f'<path d="M{x - gap + 5} 65h{gap - 11}m-6-5 6 5-6 5" {line}/>'
+    a, b = 2 * (w + gap) + w / 2, (w + gap) + w / 2
+    body += f'<path d="M{a} 114v32H{b}v-26m-5 7 5-7 5 7" {line}/>'
+    body += text((a + b) / 2, 172, "invalid code goes back, up to twice", 16, t["soft"], 'text-anchor="middle"')
+    return svg(860, 186, f'{p["title"]}: a message goes to Gemini, code in the reply is parsed, sent back if invalid, '
+               "run with a time limit, and the calculated answer is shown", body)
 
 
-def draw_link(label, t):
-    w = 84 + round(len(label) * 9.6)
-    body = glass(w, 56, t, 28) + text(28, 35, label, 18, t["ink"], 'font-weight="600"')
-    body += (f'<path d="M{w-42} 34l12-12m-10 0h10v10" fill="none" stroke="{t["ink"]}" stroke-width="2.2" '
-             'stroke-linecap="round" stroke-linejoin="round"/>')
-    return svg(w, 56, label, body)
+def draw_tree(p, t):
+    """A minimax search tree, four moves deep, with one line of play picked out."""
+    rows = [1, 3, 9, 27, 54]
+    who = ["Engine to move", "Your reply", "Engine", "Your reply", "Positions scored"]
+    x = lambda level, i: 250 + (i + .5) * 606 / rows[level]
+    y = lambda level: 24 + level * 44
+    best, quiet, dots = [0], "", ""
+    for level in range(1, 5):
+        k = rows[level] // rows[level - 1]
+        best.append(best[-1] * k + (1 if k == 3 and level != 2 else k - 1))
+        for i in range(rows[level]):
+            quiet += f"M{x(level - 1, i // k):.1f} {y(level - 1)}L{x(level, i):.1f} {y(level)}"
+    for level, n in enumerate(rows):
+        dots += text(0, y(level) + 6, who[level], 17, t["ink"] if level in (0, 4) else t["soft"])
+        for i in range(n):
+            hot = best[level] == i
+            r = (7 if level == 0 else 5.5 - level * .8) + (1.5 if hot else 0)
+            dots += f'<circle cx="{x(level, i):.1f}" cy="{y(level)}" r="{r:.1f}" fill="{t["accent"] if hot else t["soft"]}"/>'
+    hot = "M" + "L".join(f"{x(level, i):.1f} {y(level)}" for level, i in enumerate(best))
+    body = (f'<path d="{quiet}" fill="none" stroke="{t["line"]}"/>'
+            f'<path d="{hot}" fill="none" stroke="{t["accent"]}" stroke-width="2.4"/>{dots}')
+    return svg(860, 220, f'{p["title"]}: diagram of a search four moves deep with the best line highlighted', body)
 
 
-def draw_project(p, t):
-    """A glass card with a sneak peek from docs/peek/."""
-    peek = (ROOT / "docs" / "peek" / Path(p["peek"]).name)
-    kind = "svg+xml" if peek.suffix == ".svg" else "jpeg"
-    uri = f"data:image/{kind};base64,{base64.b64encode(peek.read_bytes()).decode()}"
-    wide = p.get("wide")
-    w, h, ph = (820, 380, 280) if wide else (268, 262, 148)
-    pad = 10
-    body = glass(w, h, t, 26)
-    body += (f'<clipPath id="k"><rect x="{pad}" y="{pad}" width="{w-2*pad}" height="{ph-pad}" rx="18"/></clipPath>'
-             f'<image href="{uri}" x="{pad}" y="{pad}" width="{w-2*pad}" height="{ph-pad}" '
-             f'preserveAspectRatio="xMidYMid slice" clip-path="url(#k)"/>'
-             f'<rect x="{pad+.5}" y="{pad+.5}" width="{w-2*pad-1}" height="{ph-pad-1}" rx="18" fill="none" stroke="#fff" stroke-opacity=".28"/>')
-    if wide:
-        body += text(28, 322, p["repo"], 27, t["ink"], 'font-weight="700"')
-        body += text(28, 353, p["text"], 17, t["soft"])
-        body += text(792, 322, p["tags"], 15, t["link"], 'text-anchor="end" font-weight="600"')
-    else:
-        body += text(20, 176, p["repo"], 17, t["ink"], 'font-weight="700"')
-        for i, line in enumerate(textwrap.wrap(p["text"], 34)[:2]):
-            body += text(20, 199 + i * 18, line, 13.5, t["soft"])
-        body += text(20, 245, p["tags"], 12, t["link"], 'font-weight="600"')
-    return svg(w, h, f'{p["repo"]}: {p["text"]}', body)
+CARDS = {"photos": draw_photos, "pipeline": draw_pipeline, "tree": draw_tree}
 
 
-def draw_stats(s, t):
-    unit = lambda n: "day" if n == 1 else "days"
-    cells = [(s["all"], "contributions, all time"), (s["year"], "contributions, 12 months"),
-             (s["longest"], f'{unit(s["longest"])}, longest streak'), (s["current"], f'{unit(s["current"])}, current streak')]
-    body = glass(405, 190, t)
-    for i, (value, label) in enumerate(cells):
-        x, y = 28 + (i % 2) * 190, 62 + (i // 2) * 80
-        body += text(x, y, f"{value:,}", 36, t["ink"], 'font-weight="700"') + text(x, y + 21, label, 13, t["soft"])
-    return svg(405, 190, "Contributions and streaks", body)
-
-
-def draw_languages(s, t):
-    body = glass(405, 190, t) + text(28, 46, "Languages", 17, t["ink"], 'font-weight="700"')
-    body += text(377, 46, f'{s["repos"]} public repos', 13, t["soft"], 'text-anchor="end"')
-    shown = [(n, p, c) for (n, p), c in zip(s["langs"], t["chart"] + [t["other"]]) if p > 0]
-    x, usable = 28.0, 349 - 2 * max(0, len(shown) - 1)
-    for i, (n, p, c) in enumerate(shown):
-        w = usable * p / 100
-        body += f'<rect x="{x:.1f}" y="68" width="{w:.1f}" height="12" rx="3" fill="{c}"/>'
-        x += w + 2
-        cx, cy = 28 + (i % 2) * 180, 112 + (i // 2) * 25
-        body += f'<circle cx="{cx+5}" cy="{cy-5}" r="5" fill="{c}"/>'
-        body += text(cx + 18, cy, f'{n} {f"{p:.0f}" if p >= 1 else "<1"}%', 14, t["ink"])
-    return svg(405, 190, "Languages in public repositories", body)
-
-
-def draw_snake(s, t, today):
-    """Animation 3 of 3: a snake crossing a 3D board and eating the active days."""
-    secs, ox, oy = 45, 50, 74
+def draw_activity(s, t, today):
+    """Animation 3 of 3: the last 12 months fill in from left to right, once."""
     start = today - dt.timedelta(days=(today.weekday() + 1) % 7, weeks=52)
-    pos = lambda c, r: (ox + c * 13.4 - r * 5.6, oy + c * 1.5 + r * 8.6)
-    level = lambda n: 0 if n == 0 else 1 if n < 3 else 2 if n < 6 else 3 if n < 10 else 4
-    poly = lambda pts, fill, extra="": (
-        f'<polygon points="{" ".join(f"{x:.1f},{y:.1f}" for x, y in pts)}" fill="{fill}" {extra}/>')
-    lift = lambda pts, h: [(x, y - h) for x, y in pts]
-    steps, frames, tiles, towers = 53 * 7 + 6, "", "", ""
-    for r in range(7):
-        for c in range(53):
-            day = start + dt.timedelta(days=c * 7 + r)
-            if day > today:
-                continue
-            tl, tr, br, bl = pos(c, r), pos(c + .84, r), pos(c + .84, r + .84), pos(c, r + .84)
-            tiles += poly((tl, tr, br, bl), t["cells"][0])
-            n = s["days"].get(day.isoformat(), 0)
-            if not n:
-                continue
-            h, col = min(62, 8 + 13 * n ** .5), t["cells"][level(n)]
-            at = (c * 7 + (r if c % 2 == 0 else 6 - r) + 1) / steps * 100
-            frames += (f"@keyframes e{c}_{r}{{0%,{at:.2f}%{{opacity:1}}{at + .3:.2f}%,98.5%{{opacity:0}}100%{{opacity:1}}}}")
-            towers += (f'<g class="e" style="--n:e{c}_{r}">'
-                       + poly((bl, br, *lift((br, bl), h)), col)
-                       + poly((bl, br, *lift((br, bl), h)), "#000", 'opacity=".22"')
-                       + poly((br, tr, *lift((tr, br), h)), col) + poly((br, tr, *lift((tr, br), h)), "#000", 'opacity=".42"')
-                       + poly(lift((tl, tr, br, bl), h), col) + "</g>")
-    mid = lambda c, r: pos(c + .42, r + .42)
-    pts = [(0, -1, 0)]
+    body, step, month = "", 16.2, None
     for c in range(53):
-        a, b = (0, 6) if c % 2 == 0 else (6, 0)
-        pts += [(c * 7 + 1, c, a), (c * 7 + 7, c, b)]
-    pts.append((53 * 7 + 1, 53, 6))
-    at = lambda c, r: f"{{transform:translate({mid(c, r)[0]:.1f}px,{mid(c, r)[1] - 4:.1f}px)}}"
-    frames += "@keyframes m{" + "".join(f"{k / steps * 100:.3f}%{at(c, r)}" for k, c, r in pts) + f"100%{at(53, 6)}}}"
-    snake = "".join(f'<circle class="m" style="animation-delay:{i * secs / steps:.3f}s" r="{6 - i * .6:.1f}" fill="url(#o)"/>'
-                    for i in range(5, -1, -1))
-    body = (f'<defs><radialGradient id="o" cx=".35" cy=".3" r=".8"><stop stop-color="#fff"/><stop offset=".45" stop-color="{t["b"]}"/>'
-            f'<stop offset="1" stop-color="{t["deep"]}"/></radialGradient></defs>' + glass(820, 250, t, 28)
-            + text(28, 40, "Last 12 months", 17, t["ink"], 'font-weight="700"')
-            + text(792, 40, f'{s["year"]} contributions on {s["active"]} days', 14, t["soft"], 'text-anchor="end"')
-            + tiles + snake + towers)
-    css = (".m{opacity:0}@media (prefers-reduced-motion:no-preference){"
-           f".m{{opacity:1;animation:m {secs}s linear infinite both}}"
-           f".e{{animation:var(--n) {secs}s linear infinite}}}}" + frames)
-    return svg(820, 250, "3D contribution calendar with a snake eating the active days", body, css)
+        col, first = "", start + dt.timedelta(weeks=c)
+        if first.month != month:
+            if first.day <= 7:
+                body += text(round(c * step, 1), 14, f"{first:%b}", 14, t["soft"])
+            month = first.month
+        for r in range(7):
+            day = first + dt.timedelta(days=r)
+            if day > today:
+                break
+            n = s["days"].get(day.isoformat(), 0)
+            fill = f'fill="{t["accent"]}" opacity="{min(1, .5 + n * .1):.1f}"' if n else f'fill="{t["empty"]}"'
+            col += f'<rect x="{c * step:.1f}" y="{26 + r * step:.1f}" width="13.4" height="13.4" rx="2" {fill}/>'
+        body += f'<g class="w" style="animation-delay:{c * .018:.3f}s">{col}</g>'
+    shown = [(n, p, c) for (n, p), c in zip(s["langs"], t["chart"] + [t["other"]]) if p > 0]
+    x, lx, usable = 0.0, 0, 860 - 3 * max(0, len(shown) - 1)
+    for n, p, c in shown:
+        w = usable * p / 100
+        body += f'<rect x="{x:.1f}" y="164" width="{w:.1f}" height="10" rx="2" fill="{c}"/>'
+        x += w + 3
+        label = f'{n} {f"{p:.0f}" if p >= 1 else "<1"}%'
+        body += f'<rect x="{lx}" y="191" width="12" height="12" rx="2" fill="{c}"/>' + text(lx + 19, 203, label, 17, t["ink"])
+        lx += 46 + round(len(label) * 9.4)
+    css = ("@media (prefers-reduced-motion:no-preference){.w{animation:w .5s ease-out backwards}}"
+           "@keyframes w{from{opacity:0}}")
+    return svg(860, 214, f'{s["year"]} contributions in the last 12 months, and languages by size of public code', body, css)
 
 
 # ---------------------------------------------------------------- README text
@@ -348,6 +269,31 @@ def draw_snake(s, t, today):
 def nice(iso):
     d = dt.date.fromisoformat(iso[:10])
     return f"{d.day} {d:%b %Y}"
+
+
+def picture(name, alt, width="100%"):
+    return (f'<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/{name}-dark.svg">'
+            f'<img src="./assets/{name}-light.svg" width="{width}" alt="{escape(alt)}"></picture>')
+
+
+def links(cfg):
+    shown = [("Portfolio", cfg["website"])] + [(c["label"], c["url"]) for c in cfg["contacts"]]
+    for label, url in shown:
+        if url and not re.fullmatch(r"(https://|mailto:)[^\s<>()\"]+", url):
+            sys.exit(f"The {label} link in profile.json must start with https:// or mailto:")
+    return " · ".join(f"[{label}]({url})" for label, url in shown if url)
+
+
+def project_list(cfg):
+    out = []
+    for i, p in enumerate(cfg["projects"], 1):
+        url = f'https://github.com/{cfg["username"]}/{p["repo"]}'
+        go = ([f'[Live demo]({p["live"]})'] if p.get("live") else []) + [f"[Source]({url})"]
+        plain = re.sub(r"\[([^]]*)\]\([^)]*\)", r"\1", p["text"])
+        out.append(f'### [{p["title"]}]({url})\n\n{p["text"]}\n\n'
+                   f'<a href="{p.get("live") or url}">{picture(f"project-{i}", p["title"] + ". " + plain)}</a>\n\n'
+                   + " ".join(f"`{x}`" for x in p["tags"]) + " · " + " · ".join(go))
+    return "\n" + "\n\n".join(out) + "\n"
 
 
 def activity(data, cfg):
@@ -426,42 +372,44 @@ def main():
     args = ap.parse_args()
     today = dt.date.fromisoformat(args.today) if args.today else dt.datetime.now(dt.timezone.utc).date()
     cfg = json.loads((ROOT / "profile.json").read_text(encoding="utf-8"))
-    icons = json.loads((ROOT / "scripts" / "icons.json").read_text(encoding="utf-8"))
     data = json.loads(Path(args.data).read_text(encoding="utf-8")) if args.data else fetch(cfg["username"], today)
     s = summarise(data, cfg, today)
 
     files = {}
     for mode, t in THEMES.items():
         files[f"header-{mode}"] = draw_header(cfg, t)
-        files[f"typing-{mode}"] = draw_typing(cfg, t)
-        files[f"stats-{mode}"] = draw_stats(s, t)
-        files[f"languages-{mode}"] = draw_languages(s, t)
-        files[f"open-{mode}"] = draw_link("Open the interactive version", t)
-        files[f"snake-{mode}"] = draw_snake(s, t, today)
+        files[f"activity-{mode}"] = draw_activity(s, t, today)
         for i, p in enumerate(cfg["projects"], 1):
-            files[f"project-{i}-{mode}"] = draw_project(p, t)
-        for item in cfg["tech"] + cfg["contacts"]:
-            slug = re.sub(r"[^a-z0-9]+", "-", item["label"].lower()).strip("-")
-            files[f"icon-{slug}-{mode}"] = draw_tile(item["label"], item["icon"], icons, t)
+            files[f"project-{i}-{mode}"] = CARDS[p["card"]](p, t)
 
-    # The interactive page in docs/ reads this file.
+    # The portfolio page in docs/ reads this file.
     first = (today - dt.timedelta(days=370)).isoformat()
-    page = {k: cfg[k] for k in ("username", "name", "role", "projects")}
-    page.update({k: s[k] for k in ("all", "year", "active", "longest", "current", "repos")})
+    page = {k: cfg[k] for k in ("username", "earlier", "toolkit")}
+    page["projects"] = [{"repo": p["repo"], "live": p.get("live", "")} for p in cfg["projects"]]
+    page["contacts"] = [c for c in cfg["contacts"] if c["url"]]
+    page.update({k: s[k] for k in ("all", "year", "repos")})
     page["updated"] = today.isoformat()
     page["days"] = {k: v for k, v in sorted(s["days"].items()) if v and k >= first}
 
     path = ROOT / "README.md"
     readme = path.read_text(encoding="utf-8")
-    readme = replace(readme, "ACTIVITY", activity(data, cfg))
+    readme = replace(readme, "TOP", f'{picture("header", cfg["name"] + ", " + cfg["role"] + ". " + cfg["focus"])}\n\n'
+                                    f'{cfg["intro"]}\n\n{links(cfg)}')
+    readme = replace(readme, "PROJECTS", project_list(cfg))
+    readme = replace(readme, "TOOLKIT", "\n| Area | Tools | Used in |\n|---|---|---|\n" + "\n".join(
+        f'| {k["area"]} | **{k["tools"]}** | {k["used"]} |' for k in cfg["toolkit"]) + "\n")
+    readme = replace(readme, "EARLIER", "\n" + "\n".join(
+        f'- [{p["repo"]}](https://github.com/{cfg["username"]}/{p["repo"]}): {p["text"]} {p["tags"]}, {p["year"]}.'
+        for p in cfg["earlier"]) + "\n")
+    readme = replace(readme, "ACTIVITY", "\n" + picture("activity", "Contribution calendar and languages. The same numbers "
+                     "are listed as text under Activity in numbers.") + "\n\n" + activity(data, cfg) + "\n")
     readme = replace(readme, "BLOG", blog(cfg))
-    table = ["| Stat | Value |", "|---|---|", f"| Contributions, last 12 months | {s['year']} |",
+    table = ["| Measure | Value |", "|---|---|", f"| Contributions, last 12 months | {s['year']} |",
              f"| Contributions, all time | {s['all']} |", f"| Current streak | {s['current']} |",
-             f"| Longest streak | {s['longest']} |", f"| Public repositories | {s['repos']} |",
-             f"| Stars | {s['stars']} |"]
+             f"| Longest streak | {s['longest']} |", f"| Public repositories | {s['repos']} |"]
     table += [f"| {n} | {p:.1f}% of public code |" for n, p in s["langs"] if p > 0]
     readme = replace(readme, "STATS", "\n" + "\n".join(table) + "\n")
-    readme = replace(readme, "UPDATED", f"<sub>Last updated {nice(today.isoformat())} by GitHub Actions</sub>")
+    readme = replace(readme, "UPDATED", f"<sub>Updated {nice(today.isoformat())} by GitHub Actions</sub>")
 
     # Everything worked, so write it all.
     ASSETS.mkdir(exist_ok=True)
