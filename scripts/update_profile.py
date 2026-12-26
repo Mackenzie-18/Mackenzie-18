@@ -1,4 +1,4 @@
-"""Rebuilds the images in assets/ and the automatic parts of README.md.
+"""Rebuilds the images in assets/, docs/data.json and the automatic parts of README.md.
 
 You normally don't need to edit this file. Change profile.json instead.
 It uses only Python's standard library, so there is nothing to install.
@@ -7,6 +7,7 @@ It uses only Python's standard library, so there is nothing to install.
   python scripts/update_profile.py --data x.json   use saved data, for offline testing
 """
 import argparse
+import base64
 import datetime as dt
 import json
 import os
@@ -25,15 +26,17 @@ MONO = "'Cascadia Code',Consolas,Menlo,'DejaVu Sans Mono',monospace"
 
 THEMES = {
     "dark": dict(
-        bg="#0d1117", panel="#10172a", line="#2b3a5c", ink="#eef2ff", soft="#a5b0c8",
-        a="#22d3ee", b="#a78bfa", trace="#23314f",
-        cells=["#1a2336", "#1b7f95", "#12a3bf", "#22d3ee", "#a5f3fc"],
+        panel="#0e1322", edge="#2c3450", rim="#ffffff", sheen=".13", glow=".34", shade=".35",
+        ink="#f3f5ff", soft="#b4bdd6", link="#8fe3f5",
+        a="#22d3ee", b="#a78bfa", c="#f472b6", deep="#5b3fd1",
+        cells=["#242c44", "#1b7f95", "#12a3bf", "#22d3ee", "#a5f3fc"],
         chart=["#338ced", "#e76624", "#00a888", "#d28e05"], other="#7d8797",
     ),
     "light": dict(
-        bg="#ffffff", panel="#f6f8ff", line="#c9d2ea", ink="#141a2e", soft="#4b556e",
-        a="#0e7490", b="#6d28d9", trace="#d5dcf0",
-        cells=["#e6eaf4", "#7fd3e4", "#2fb0ca", "#0e8aa5", "#0b5569"],
+        panel="#f4f6ff", edge="#cfd6ec", rim="#ffffff", sheen=".75", glow=".26", shade=".12",
+        ink="#141a2e", soft="#47516b", link="#0b6379",
+        a="#38bdf8", b="#8b5cf6", c="#f472b6", deep="#4c1d95",
+        cells=["#dde3f3", "#62c5da", "#2fb0ca", "#0e8aa5", "#0b5569"],
         chart=["#257de0", "#f47230", "#00b894", "#f2a600"], other="#8b94a5",
     ),
 }
@@ -145,39 +148,46 @@ def text(x, y, value, size, fill, extra="", font=SANS):
             f'fill="{fill}" {extra}>{escape(str(value))}</text>')
 
 
-def gradient(t):
-    return (f'<defs><linearGradient id="g" x1="0" x2="1"><stop stop-color="{t["a"]}"/>'
-            f'<stop offset="1" stop-color="{t["b"]}"/></linearGradient></defs>')
-
-
-def panel(w, h, t):
-    return (f'<rect x="1" y="1" width="{w-2}" height="{h-2}" rx="12" fill="{t["panel"]}" '
-            f'stroke="{t["line"]}" stroke-width="1.5"/>')
+def glass(w, h, t, r=24, behind=""):
+    """A pane of glass: soft colour behind it, a frosted veil, a bright rim and a sheen."""
+    blur = max(18, min(w, h) * .22)
+    return (
+        f'<defs><clipPath id="p"><rect x="1" y="1" width="{w-2}" height="{h-2}" rx="{r}"/></clipPath>'
+        f'<filter id="b" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="{blur:.0f}"/></filter>'
+        f'<linearGradient id="r" x1="0" y1="0" x2="1" y2="1"><stop stop-color="{t["rim"]}" stop-opacity=".95"/>'
+        f'<stop offset=".35" stop-color="{t["rim"]}" stop-opacity=".18"/><stop offset=".7" stop-color="{t["rim"]}" stop-opacity=".12"/>'
+        f'<stop offset="1" stop-color="{t["rim"]}" stop-opacity=".7"/></linearGradient>'
+        f'<linearGradient id="s" x2="0" y2="1"><stop stop-color="#fff" stop-opacity="{t["sheen"]}"/>'
+        f'<stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>'
+        f'<g clip-path="url(#p)"><rect width="{w}" height="{h}" fill="{t["panel"]}"/>'
+        f'<g filter="url(#b)" opacity="{t["glow"]}"><circle cx="{w*.12:.0f}" cy="{h*.1:.0f}" r="{h*.45:.0f}" fill="{t["a"]}"/>'
+        f'<circle cx="{w*.9:.0f}" cy="{h*.95:.0f}" r="{h*.5:.0f}" fill="{t["b"]}"/>'
+        f'<circle cx="{w*.62:.0f}" cy="{-h*.1:.0f}" r="{h*.3:.0f}" fill="{t["c"]}"/></g>{behind}'
+        f'<rect width="{w}" height="{min(h*.5, 60):.0f}" fill="url(#s)"/></g>'
+        f'<rect x="1.5" y="1.5" width="{w-3}" height="{h-3}" rx="{r-.5}" fill="none" stroke="{t["edge"]}"/>'
+        f'<rect x="1.5" y="1.5" width="{w-3}" height="{h-3}" rx="{r-.5}" fill="none" stroke="url(#r)" stroke-width="1.5"/>')
 
 
 def draw_header(cfg, t):
-    """Animation 1 of 3: light pulses along circuit traces."""
-    paths = [
-        "M0 40H150L180 70H250", "M0 200H80L105 175H140", "M800 40H650L620 70H550",
-        "M800 200H720L695 175H660", "M0 22H290L312 44H488L510 22H800",
-        "M0 218H270L292 196H508L530 218H800",
-    ]
-    nodes = [(250, 70), (140, 175), (550, 70), (660, 175)]
-    body = gradient(t) + panel(800, 240, t)
-    for i, p in enumerate(paths):
-        body += f'<path d="{p}" fill="none" stroke="{t["trace"]}" stroke-width="2"/>'
-        body += (f'<path class="p" style="animation-delay:-{i*0.9}s" d="{p}" pathLength="100" '
-                 f'fill="none" stroke="{t["a"] if i % 2 else t["b"]}" stroke-width="2.5"/>')
-    for x, y in nodes:
-        body += f'<circle cx="{x}" cy="{y}" r="4" fill="{t["panel"]}" stroke="{t["a"]}" stroke-width="2"/>'
-    fit = min(60, 1240 / max(1, len(cfg["name"])))
-    body += text(400, 130, cfg["name"], round(fit, 1), "url(#g)",
-                 'text-anchor="middle" font-weight="800"')
-    body += text(400, 168, cfg["role"], 21, t["soft"], 'text-anchor="middle"', MONO)
-    css = (".p{stroke-dasharray:9 91;stroke-linecap:round;opacity:.9}"
-           "@media (prefers-reduced-motion:no-preference){.p{animation:f 6s linear infinite}}"
-           "@keyframes f{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}")
-    return svg(800, 240, f'{cfg["name"]}, {cfg["role"]}', body, css)
+    """Animation 1 of 3: 3D glass drops drifting behind the name."""
+    drops = [(68, 58, 34, "a", 11), (738, 152, 42, "b", 14), (662, 40, 17, "c", 9), (112, 180, 22, "b", 12)]
+    defs = body = ""
+    for i, (x, y, r, k, secs) in enumerate(drops):
+        defs += (f'<radialGradient id="d{i}" cx=".34" cy=".28" r=".85"><stop stop-color="#fff" stop-opacity=".95"/>'
+                 f'<stop offset=".22" stop-color="{t[k]}" stop-opacity=".55"/><stop offset=".68" stop-color="{t[k]}" stop-opacity=".22"/>'
+                 f'<stop offset=".93" stop-color="{t[k]}" stop-opacity=".8"/><stop offset="1" stop-color="#fff" stop-opacity=".8"/></radialGradient>')
+        body += (f'<g class="d" style="animation-duration:{secs}s;animation-delay:-{i*3}s">'
+                 f'<ellipse cx="{x+4}" cy="{y+r*1.12:.0f}" rx="{r*.8:.0f}" ry="{r*.16:.0f}" fill="#000" opacity="{t["shade"]}"/>'
+                 f'<circle cx="{x}" cy="{y}" r="{r}" fill="url(#d{i})"/>'
+                 f'<ellipse cx="{x-r*.32:.1f}" cy="{y-r*.45:.1f}" rx="{r*.3:.1f}" ry="{r*.16:.1f}" fill="#fff" opacity=".85" '
+                 f'transform="rotate(-32 {x-r*.32:.1f} {y-r*.45:.1f})"/></g>')
+    fit = min(56, 1150 / max(1, len(cfg["name"])))
+    out = f"<defs>{defs}</defs>" + glass(800, 220, t, 32, body)
+    out += text(400, 116, cfg["name"], round(fit, 1), t["ink"], 'text-anchor="middle" font-weight="700" letter-spacing="-1"')
+    out += text(400, 152, cfg["role"], 20, t["soft"], 'text-anchor="middle"')
+    css = ("@media (prefers-reduced-motion:no-preference){.d{animation:f 12s ease-in-out infinite alternate}}"
+           "@keyframes f{from{transform:translate(-6px,8px)}to{transform:translate(9px,-10px)}}")
+    return svg(800, 220, f'{cfg["name"]}, {cfg["role"]}', out, css)
 
 
 def draw_typing(cfg, t):
@@ -213,105 +223,124 @@ def draw_typing(cfg, t):
     return svg(width, 58, " ".join(lines), body, css)
 
 
-def draw_tile(label, icon, icons):
-    """Icon tile. One version works on both light and dark pages."""
-    t = THEMES["dark"]
-    body = gradient(t) + panel(104, 104, t)
+def draw_tile(label, icon, icons, t):
+    body = glass(104, 104, t, 26)
     if icon in icons:
-        body += f'<path transform="translate(33 19) scale(1.6)" fill="{t["a"]}" d="{icons[icon]}"/>'
+        body += f'<path transform="translate(33 20) scale(1.58)" fill="{t["ink"]}" d="{icons[icon]}"/>'
     else:   # no logo available: a small game-pad drawn here
-        body += (f'<g fill="none" stroke="{t["a"]}" stroke-width="3" stroke-linecap="round">'
+        body += (f'<g fill="none" stroke="{t["ink"]}" stroke-width="3" stroke-linecap="round">'
                  '<rect x="29" y="25" width="46" height="28" rx="13"/>'
                  '<path d="M37 39h10M42 34v10M60 36h.1M66 42h.1"/></g>')
-    body += text(52, 86, label, 15, t["ink"], 'text-anchor="middle" font-weight="600"')
+    body += text(52, 84, label, 14.5, t["ink"], 'text-anchor="middle" font-weight="600"')
     return svg(104, 104, label, body)
 
 
+def draw_link(label, t):
+    w = 84 + round(len(label) * 9.6)
+    body = glass(w, 56, t, 28) + text(28, 35, label, 18, t["ink"], 'font-weight="600"')
+    body += (f'<path d="M{w-42} 34l12-12m-10 0h10v10" fill="none" stroke="{t["ink"]}" stroke-width="2.2" '
+             'stroke-linecap="round" stroke-linejoin="round"/>')
+    return svg(w, 56, label, body)
+
+
 def draw_project(p, t):
-    body = gradient(t) + panel(270, 176, t) + '<rect x="18" y="18" width="34" height="4" rx="2" fill="url(#g)"/>'
-    body += text(18, 48, p["repo"], 18, t["ink"], 'font-weight="700"')
-    for i, line in enumerate(textwrap.wrap(p["text"], 34)[:4]):
-        body += text(18, 74 + i * 19, line, 13.5, t["soft"])
-    body += text(18, 158, p["tags"], 12.5, t["a"], 'font-weight="600"')
-    return svg(270, 176, f'{p["repo"]}: {p["text"]}', body)
+    """A glass card with a sneak peek from docs/peek/."""
+    peek = (ROOT / "docs" / "peek" / Path(p["peek"]).name)
+    kind = "svg+xml" if peek.suffix == ".svg" else "jpeg"
+    uri = f"data:image/{kind};base64,{base64.b64encode(peek.read_bytes()).decode()}"
+    wide = p.get("wide")
+    w, h, ph = (820, 380, 280) if wide else (268, 262, 148)
+    pad = 10
+    body = glass(w, h, t, 26)
+    body += (f'<clipPath id="k"><rect x="{pad}" y="{pad}" width="{w-2*pad}" height="{ph-pad}" rx="18"/></clipPath>'
+             f'<image href="{uri}" x="{pad}" y="{pad}" width="{w-2*pad}" height="{ph-pad}" '
+             f'preserveAspectRatio="xMidYMid slice" clip-path="url(#k)"/>'
+             f'<rect x="{pad+.5}" y="{pad+.5}" width="{w-2*pad-1}" height="{ph-pad-1}" rx="18" fill="none" stroke="#fff" stroke-opacity=".28"/>')
+    if wide:
+        body += text(28, 322, p["repo"], 27, t["ink"], 'font-weight="700"')
+        body += text(28, 353, p["text"], 17, t["soft"])
+        body += text(792, 322, p["tags"], 15, t["link"], 'text-anchor="end" font-weight="600"')
+    else:
+        body += text(20, 176, p["repo"], 17, t["ink"], 'font-weight="700"')
+        for i, line in enumerate(textwrap.wrap(p["text"], 34)[:2]):
+            body += text(20, 199 + i * 18, line, 13.5, t["soft"])
+        body += text(20, 245, p["tags"], 12, t["link"], 'font-weight="600"')
+    return svg(w, h, f'{p["repo"]}: {p["text"]}', body)
 
 
 def draw_stats(s, t):
-    body = panel(405, 200, t) + text(20, 34, "GitHub stats", 17, t["ink"], 'font-weight="700"')
-    tiles = [(s["year"], "contributions, 12 mo"), (s["repos"], "public repos"), (s["stars"], "stars")]
-    for x, (value, label) in zip((20, 190, 315), tiles):
-        body += text(x, 80, f"{value:,}", 30, t["ink"], 'font-weight="700"')
-        body += text(x, 99, label, 12.5, t["soft"])
+    unit = lambda n: "day" if n == 1 else "days"
+    cells = [(s["all"], "contributions, all time"), (s["year"], "contributions, 12 months"),
+             (s["longest"], f'{unit(s["longest"])}, longest streak'), (s["current"], f'{unit(s["current"])}, current streak')]
+    body = glass(405, 190, t)
+    for i, (value, label) in enumerate(cells):
+        x, y = 28 + (i % 2) * 190, 62 + (i // 2) * 80
+        body += text(x, y, f"{value:,}", 36, t["ink"], 'font-weight="700"') + text(x, y + 21, label, 13, t["soft"])
+    return svg(405, 190, "Contributions and streaks", body)
+
+
+def draw_languages(s, t):
+    body = glass(405, 190, t) + text(28, 46, "Languages", 17, t["ink"], 'font-weight="700"')
+    body += text(377, 46, f'{s["repos"]} public repos', 13, t["soft"], 'text-anchor="end"')
     shown = [(n, p, c) for (n, p), c in zip(s["langs"], t["chart"] + [t["other"]]) if p > 0]
-    x, usable = 20.0, 365 - 2 * max(0, len(shown) - 1)
+    x, usable = 28.0, 349 - 2 * max(0, len(shown) - 1)
     for i, (n, p, c) in enumerate(shown):
         w = usable * p / 100
-        body += f'<rect x="{x:.1f}" y="120" width="{w:.1f}" height="10" rx="2" fill="{c}"/>'
+        body += f'<rect x="{x:.1f}" y="68" width="{w:.1f}" height="12" rx="3" fill="{c}"/>'
         x += w + 2
-        cx, cy = 20 + (i % 3) * 124, 154 + (i // 3) * 23
-        body += f'<circle cx="{cx+5}" cy="{cy-4}" r="5" fill="{c}"/>'
-        body += text(cx + 16, cy, f"{n} {p:.0f}%", 12.5, t["ink"])
-    return svg(405, 200, "GitHub stats and languages", body)
-
-
-def draw_streak(s, t):
-    body = gradient(t) + panel(405, 200, t) + text(20, 34, "Streak", 17, t["ink"], 'font-weight="700"')
-    unit = lambda n: "day" if n == 1 else "days"
-    body += text(20, 112, s["current"], 64, "url(#g)", 'font-weight="800"')
-    body += text(20, 140, f'{unit(s["current"])}, current streak', 14, t["soft"])
-    body += f'<path d="M205 62V168" stroke="{t["line"]}" stroke-width="1.5"/>'
-    rows = [(s["longest"], f'{unit(s["longest"])}, longest streak'),
-            (s["active"], "active days, 12 mo"), (s["all"], "contributions, all time")]
-    for i, (value, label) in enumerate(rows):
-        body += text(228, 78 + i * 38, value, 20, t["ink"], 'font-weight="700"')
-        body += text(270, 78 + i * 38, label, 12.5, t["soft"])
-    return svg(405, 200, "Contribution streak", body)
+        cx, cy = 28 + (i % 2) * 180, 112 + (i // 2) * 25
+        body += f'<circle cx="{cx+5}" cy="{cy-5}" r="5" fill="{c}"/>'
+        body += text(cx + 18, cy, f'{n} {f"{p:.0f}" if p >= 1 else "<1"}%', 14, t["ink"])
+    return svg(405, 190, "Languages in public repositories", body)
 
 
 def draw_snake(s, t, today):
-    """Animation 3 of 3: a snake that eats the last year of contributions."""
-    pitch, size, left, top, secs = 14.6, 11.6, 13, 38, 45
-    sunday = today - dt.timedelta(days=(today.weekday() + 1) % 7)
-    start = sunday - dt.timedelta(weeks=52)
-    pos = lambda c, r: (left + c * pitch, top + r * pitch)
+    """Animation 3 of 3: a snake crossing a 3D board and eating the active days."""
+    secs, ox, oy = 45, 50, 74
+    start = today - dt.timedelta(days=(today.weekday() + 1) % 7, weeks=52)
+    pos = lambda c, r: (ox + c * 13.4 - r * 5.6, oy + c * 1.5 + r * 8.6)
     level = lambda n: 0 if n == 0 else 1 if n < 3 else 2 if n < 6 else 3 if n < 10 else 4
-    steps = 53 * 7 + 5                        # the extra steps let the tail leave the grid
-    body = text(13, 24, "Contributions, last 12 months", 14, t["soft"], 'font-weight="600"')
-    frames = ""
-    for c in range(53):
-        for r in range(7):
+    poly = lambda pts, fill, extra="": (
+        f'<polygon points="{" ".join(f"{x:.1f},{y:.1f}" for x, y in pts)}" fill="{fill}" {extra}/>')
+    lift = lambda pts, h: [(x, y - h) for x, y in pts]
+    steps, frames, tiles, towers = 53 * 7 + 6, "", "", ""
+    for r in range(7):
+        for c in range(53):
             day = start + dt.timedelta(days=c * 7 + r)
             if day > today:
                 continue
-            n = level(s["days"].get(day.isoformat(), 0))
-            x, y = pos(c, r)
-            extra = ""
-            if n:
-                at = (c * 7 + (r if c % 2 == 0 else 6 - r) + 1) / steps * 100
-                frames += (f"@keyframes e{c}_{r}{{0%,{at:.2f}%{{fill:{t['cells'][n]}}}"
-                           f"{at + .15:.2f}%,99%{{fill:{t['cells'][0]}}}100%{{fill:{t['cells'][n]}}}}}")
-                extra = f' class="e" style="--n:e{c}_{r}"'
-            body += (f'<rect x="{x:.1f}" y="{y:.1f}" width="{size}" height="{size}" rx="3" '
-                     f'fill="{t["cells"][n]}"{extra}/>')
+            tl, tr, br, bl = pos(c, r), pos(c + .84, r), pos(c + .84, r + .84), pos(c, r + .84)
+            tiles += poly((tl, tr, br, bl), t["cells"][0])
+            n = s["days"].get(day.isoformat(), 0)
+            if not n:
+                continue
+            h, col = min(62, 8 + 13 * n ** .5), t["cells"][level(n)]
+            at = (c * 7 + (r if c % 2 == 0 else 6 - r) + 1) / steps * 100
+            frames += (f"@keyframes e{c}_{r}{{0%,{at:.2f}%{{opacity:1}}{at + .3:.2f}%,98.5%{{opacity:0}}100%{{opacity:1}}}}")
+            towers += (f'<g class="e" style="--n:e{c}_{r}">'
+                       + poly((bl, br, *lift((br, bl), h)), col)
+                       + poly((bl, br, *lift((br, bl), h)), "#000", 'opacity=".22"')
+                       + poly((br, tr, *lift((tr, br), h)), col) + poly((br, tr, *lift((tr, br), h)), "#000", 'opacity=".42"')
+                       + poly(lift((tl, tr, br, bl), h), col) + "</g>")
+    mid = lambda c, r: pos(c + .42, r + .42)
     pts = [(0, -1, 0)]
     for c in range(53):
         a, b = (0, 6) if c % 2 == 0 else (6, 0)
         pts += [(c * 7 + 1, c, a), (c * 7 + 7, c, b)]
     pts.append((53 * 7 + 1, 53, 6))
-    move = "".join(
-        f"{k / steps * 100:.3f}%{{transform:translate({pos(c, r)[0]:.1f}px,{pos(c, r)[1]:.1f}px)}}"
-        for k, c, r in pts)
-    ex, ey = pos(53, 6)
-    frames += f"@keyframes m{{{move}100%{{transform:translate({ex:.1f}px,{ey:.1f}px)}}}}"
-    for i in range(4, -1, -1):
-        inset = i * 0.7
-        body += (f'<rect class="m" style="animation-delay:{i * secs / steps:.3f}s" x="{inset:.1f}" '
-                 f'y="{inset:.1f}" width="{size - 2 * inset:.1f}" height="{size - 2 * inset:.1f}" '
-                 f'rx="4" fill="{t["b"]}"/>')
+    at = lambda c, r: f"{{transform:translate({mid(c, r)[0]:.1f}px,{mid(c, r)[1] - 4:.1f}px)}}"
+    frames += "@keyframes m{" + "".join(f"{k / steps * 100:.3f}%{at(c, r)}" for k, c, r in pts) + f"100%{at(53, 6)}}}"
+    snake = "".join(f'<circle class="m" style="animation-delay:{i * secs / steps:.3f}s" r="{6 - i * .6:.1f}" fill="url(#o)"/>'
+                    for i in range(5, -1, -1))
+    body = (f'<defs><radialGradient id="o" cx=".35" cy=".3" r=".8"><stop stop-color="#fff"/><stop offset=".45" stop-color="{t["b"]}"/>'
+            f'<stop offset="1" stop-color="{t["deep"]}"/></radialGradient></defs>' + glass(820, 250, t, 28)
+            + text(28, 40, "Last 12 months", 17, t["ink"], 'font-weight="700"')
+            + text(792, 40, f'{s["year"]} contributions on {s["active"]} days', 14, t["soft"], 'text-anchor="end"')
+            + tiles + snake + towers)
     css = (".m{opacity:0}@media (prefers-reduced-motion:no-preference){"
            f".m{{opacity:1;animation:m {secs}s linear infinite both}}"
            f".e{{animation:var(--n) {secs}s linear infinite}}}}" + frames)
-    return svg(800, 146, "Contribution calendar with a snake eating the active days", body, css)
+    return svg(820, 250, "3D contribution calendar with a snake eating the active days", body, css)
 
 
 # ---------------------------------------------------------------- README text
@@ -328,20 +357,23 @@ def activity(data, cfg):
              "PublicEvent": "Open-sourced", "ReleaseEvent": "Published a release in",
              "WatchEvent": "Starred"}
     opened = {"PullRequestEvent": "Opened a pull request in", "IssuesEvent": "Opened an issue in"}
-    out, seen = [], set()
+    rows, seen = [], set()
     for e in data["events"]:
         verb = words.get(e["type"]) or (opened.get(e["type"]) if e["action"] == "opened" else None)
         repo = e["repo"]
         if not verb or repo.lower() == own or (verb, repo) in seen or not re.fullmatch(r"[\w.-]+/[\w.-]+", repo):
             continue
         seen.add((verb, repo))
-        out.append(f"- {verb} [{repo}](https://github.com/{repo}) · {nice(e['date'])}")
-    if out:
-        return "\n".join(out[:5])
-    # GitHub only lists recent events, so fall back to the latest pushes.
-    recent = [r for r in data["repos"] if r["pushed"] and r["name"].lower() != login.lower()][:4]
-    return "\n".join(f"- Last pushed to [{r['name']}](https://github.com/{login}/{r['name']}) · {nice(r['pushed'])}"
-                     for r in recent) or "- Nothing public yet."
+        rows.append((e["date"], verb, repo))
+    # GitHub only lists recent events, so add each repository's latest push too.
+    pushed = {repo for verb, repo in seen if verb == "Pushed to"}
+    for r in data["repos"]:
+        repo = f"{login}/{r['name']}"
+        if r["pushed"] and repo.lower() != own and repo not in pushed:
+            rows.append((r["pushed"], "Last pushed to", repo))
+    rows.sort(reverse=True)
+    return "\n".join(f"- {verb} [{repo.split('/')[1] if repo.startswith(login + '/') else repo}]"
+                     f"(https://github.com/{repo}) · {nice(date)}" for date, verb, repo in rows[:4]) or "- Nothing public yet."
 
 
 def blog(cfg):
@@ -403,13 +435,21 @@ def main():
         files[f"header-{mode}"] = draw_header(cfg, t)
         files[f"typing-{mode}"] = draw_typing(cfg, t)
         files[f"stats-{mode}"] = draw_stats(s, t)
-        files[f"streak-{mode}"] = draw_streak(s, t)
+        files[f"languages-{mode}"] = draw_languages(s, t)
+        files[f"open-{mode}"] = draw_link("Open the interactive version", t)
         files[f"snake-{mode}"] = draw_snake(s, t, today)
         for i, p in enumerate(cfg["projects"], 1):
             files[f"project-{i}-{mode}"] = draw_project(p, t)
-    for item in cfg["tech"] + cfg["contacts"]:
-        slug = re.sub(r"[^a-z0-9]+", "-", item["label"].lower()).strip("-")
-        files[f"icon-{slug}"] = draw_tile(item["label"], item["icon"], icons)
+        for item in cfg["tech"] + cfg["contacts"]:
+            slug = re.sub(r"[^a-z0-9]+", "-", item["label"].lower()).strip("-")
+            files[f"icon-{slug}-{mode}"] = draw_tile(item["label"], item["icon"], icons, t)
+
+    # The interactive page in docs/ reads this file.
+    first = (today - dt.timedelta(days=370)).isoformat()
+    page = {k: cfg[k] for k in ("username", "name", "role", "projects")}
+    page.update({k: s[k] for k in ("all", "year", "active", "longest", "current", "repos")})
+    page["updated"] = today.isoformat()
+    page["days"] = {k: v for k, v in sorted(s["days"].items()) if v and k >= first}
 
     path = ROOT / "README.md"
     readme = path.read_text(encoding="utf-8")
@@ -425,9 +465,14 @@ def main():
 
     # Everything worked, so write it all.
     ASSETS.mkdir(exist_ok=True)
+    for old in ASSETS.glob("*.svg"):
+        if old.stem not in files:
+            old.unlink()     # an image that is no longer used
     for name, content in files.items():
         ET.fromstring(content)   # refuse to save a broken image
         (ASSETS / f"{name}.svg").write_text(content, encoding="utf-8", newline="\n")
+    (ROOT / "docs" / "data.json").write_text(json.dumps(page, ensure_ascii=False, indent=1) + "\n",
+                                             encoding="utf-8", newline="\n")
     path.write_text(readme, encoding="utf-8", newline="\n")
     print(f"Wrote {len(files)} images. {s['year']} contributions in the last year.")
 

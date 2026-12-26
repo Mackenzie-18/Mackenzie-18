@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://raw.githubusercontent.com; base-uri 'none'; form-action 'none'">
+<title>Mackenzie Fernandes</title>
+<meta name="description" content="Projects by Mackenzie Fernandes: 3D, AI and web.">
+<meta name="color-scheme" content="dark light">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%238b5cf6'/%3E%3Cellipse cx='11' cy='10' rx='5' ry='3' fill='%23fff' opacity='.8'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<!-- The lens used by the dock and pills. Browsers without support show plain frosted glass. -->
+<svg width="0" height="0" aria-hidden="true" class="defs"><filter id="lens" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".012 .018" numOctaves="1" seed="4" result="n"/><feGaussianBlur in="n" stdDeviation="2" result="m"/><feDisplacementMap in="SourceGraphic" in2="m" scale="46" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+<div class="sky" aria-hidden="true"><i></i><i></i><i></i></div>
+<canvas id="trail" aria-hidden="true"></canvas>
+
+<main>
+  <header id="top" class="hero">
+    <canvas id="drops" aria-hidden="true"></canvas>
+    <h1>Mackenzie Fernandes</h1>
+    <p id="role">Python &amp; JavaScript developer · 3D, AI and web</p>
+  </header>
+
+  <section id="projects" aria-labelledby="h-projects">
+    <h2 id="h-projects">Projects</h2>
+    <!-- 03 Bubble multi-select -->
+    <div class="bubbles" id="bubbles" role="group" aria-label="Filter projects by technology"></div>
+    <div class="grid" id="grid"></div>
+    <p class="hint" id="count" aria-live="polite"></p>
+  </section>
+
+  <section id="activity" aria-labelledby="h-activity">
+    <h2 id="h-activity">Activity</h2>
+    <div class="glass board">
+      <canvas id="skyline" tabindex="0" role="img" aria-label="3D contribution calendar. Use the left and right arrow keys to turn it."></canvas>
+      <div class="tip" id="tip" hidden></div>
+      <dl class="stats" id="stats"></dl>
+      <!-- 02 Slingshot refresh -->
+      <div class="sling" id="sling">
+        <svg viewBox="-100 0 200 150" aria-hidden="true"><path id="band" d="M-70 14Q0 14 70 14"/><circle cx="-70" cy="14" r="5"/><circle cx="70" cy="14" r="5"/></svg>
+        <button id="knob" type="button" aria-label="Refresh activity"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12a7 7 0 1 1-2.2-5.1M19 4v4h-4"/></svg></button>
+      </div>
+      <p class="hint" id="fresh" aria-live="polite">Pull down and let go to refresh</p>
+    </div>
+  </section>
+
+  <section id="settings" aria-labelledby="h-settings">
+    <h2 id="h-settings">Feel</h2>
+    <div class="glass panel">
+      <!-- 06 Jelly toggle -->
+      <div class="row"><span id="l-theme">Light mode</span><button id="theme" class="jelly" type="button" role="switch" aria-checked="false" aria-labelledby="l-theme"><i></i></button></div>
+      <!-- 07 Squeeze volume slider -->
+      <div class="row"><label for="volume">Sound</label><div class="squeeze" id="squeeze"><div class="fill"></div><input id="volume" type="range" min="0" max="100" value="0" step="1"></div></div>
+      <!-- 08 Plush rating pills -->
+      <fieldset class="row"><legend>Rate this page</legend><div class="plush" id="plush"></div></fieldset>
+      <p class="hint" id="rated" aria-live="polite">Your rating stays in this browser.</p>
+    </div>
+  </section>
+
+  <section id="contact" aria-labelledby="h-contact">
+    <h2 id="h-contact">Say hi</h2>
+    <!-- 01 Inflate to confirm -->
+    <div class="contact"><button id="inflate" type="button" class="glass"><span class="air"></span><b>Hold to open GitHub</b></button>
+    <a class="glass pill" href="https://www.instagram.com/ken18zzz/" rel="noopener">Instagram</a></div>
+  </section>
+  <noscript><p class="hint">This page needs JavaScript. See the projects on <a href="https://github.com/Mackenzie-18">GitHub</a>.</p></noscript>
+</main>
+
+<!-- 09 Bouncy cart pill -->
+<div class="cart" id="cart" hidden>
+  <div class="glass list" id="cartlist" hidden></div>
+  <button class="glass lens pill" id="cartpill" type="button" aria-expanded="false" aria-controls="cartlist"></button>
+</div>
+<div class="toast glass" id="toast" role="status" hidden><span></span><button type="button">Undo</button></div>
+
+<!-- 04 Squishy dock -->
+<nav class="dock glass lens" id="dock" aria-label="Page sections">
+  <a href="#top" aria-label="Top"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg></a>
+  <a href="#projects" aria-label="Projects"><svg viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg></a>
+  <a href="#activity" aria-label="Activity"><svg viewBox="0 0 24 24"><path d="M5 20v-7M12 20V4M19 20v-10"/></svg></a>
+  <a href="#settings" aria-label="Feel"><svg viewBox="0 0 24 24"><path d="M4 8h9M17 8h3M4 16h3M11 16h9"/><circle cx="15" cy="8" r="2"/><circle cx="9" cy="16" r="2"/></svg></a>
+  <a href="#contact" aria-label="Contact"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H10l-5 4v-4H4z"/></svg></a>
+</nav>
+</body>
+</html>

@@ -1,7 +1,7 @@
 {
   "username": "Mackenzie-18",
   "name": "Mackenzie Fernandes",
-  "role": "Python developer · small AI & web apps",
+  "role": "Python & JavaScript developer · 3D, AI and web",
   "typing_lines": [
     "Zero rizz.",
     "100% spaghetti code.",
@@ -9,33 +9,61 @@
   ],
   "tech": [
     { "label": "Python", "icon": "python" },
+    { "label": "JavaScript", "icon": "javascript" },
+    { "label": "Three.js", "icon": "threedotjs" },
+    { "label": "WebGL", "icon": "webgl" },
     { "label": "FastAPI", "icon": "fastapi" },
     { "label": "Gemini API", "icon": "googlegemini" },
     { "label": "Pygame", "icon": "" },
     { "label": "HTML", "icon": "html5" },
-    { "label": "CSS", "icon": "css" },
-    { "label": "JavaScript", "icon": "javascript" },
-    { "label": "Git", "icon": "git" }
+    { "label": "CSS", "icon": "css" }
   ],
   "contacts": [
-    { "label": "Instagram", "icon": "instagram" },
-    { "label": "GitHub", "icon": "github" }
+    { "label": "Instagram", "icon": "instagram" }
   ],
   "projects": [
     {
+      "repo": "f22-raptor",
+      "text": "An F-22 you can fly in the browser. Every panel is generated in code.",
+      "tags": "JavaScript · Three.js · WebGL",
+      "peek": "f22-raptor.jpg",
+      "wide": true
+    },
+    {
       "repo": "Null-Delusions",
-      "text": "Local chat app that puts a strict \"don't hallucinate\" prompt in front of Gemini, with streaming replies.",
-      "tags": "Python · FastAPI · Gemini"
+      "text": "Gemini chat with a strict \"don't hallucinate\" prompt.",
+      "tags": "Python · FastAPI · Gemini API",
+      "peek": "null-delusions.jpg"
     },
     {
       "repo": "Checkers-by-Dev18",
-      "text": "Checkers with a minimax computer opponent.",
-      "tags": "Python · Pygame"
+      "text": "Checkers against a minimax opponent.",
+      "tags": "Python · Pygame",
+      "peek": "checkers-by-dev18.svg"
     },
     {
       "repo": "Python-Chatbot",
-      "text": "An early Python chatbot from 2020.",
-      "tags": "Python"
+      "text": "A talking chatbot from 2020.",
+      "tags": "Python",
+      "peek": "python-chatbot.svg"
+    },
+    {
+      "repo": "Password-Generators",
+      "text": "Random passwords of any length.",
+      "tags": "Python",
+      "peek": "password-generators.svg"
+    },
+    {
+      "repo": "Algorithms-etc",
+      "text": "Sorting and searching practice.",
+      "tags": "Python",
+      "peek": "algorithms-etc.svg"
+    },
+    {
+      "repo": "My-Personal-Website",
+      "text": "An early landing page experiment.",
+      "tags": "HTML · CSS · JavaScript",
+      "peek": "my-personal-website.jpg"
     }
   ],
   "chart_languages": ["Python", "HTML", "CSS", "JavaScript"],
