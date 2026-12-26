@@ -8,24 +8,34 @@ You can do everything on github.com. No coding tools are needed.
 2. Click the pencil icon.
 3. Make your change, then click **Commit changes**.
 
-Edits to `profile.json` redraw the images automatically. Give it a minute or two, then refresh.
+Edits to `profile.json` redraw the profile automatically. Give it a minute or two, then refresh.
+
+## Do these first
+
+Recruiters look for a way to reach you. In `profile.json`, under `contacts`, fill in `text` and `url`:
+
+```json
+{ "label": "Email", "text": "you@example.com", "url": "mailto:you@example.com" },
+{ "label": "LinkedIn", "text": "Your Name", "url": "https://www.linkedin.com/in/your-name/" },
+{ "label": "Résumé", "text": "PDF", "url": "https://example.com/resume.pdf" }
+```
+
+A contact with an empty `url` stays hidden. Anything you add here is public.
 
 ## What to edit
 
 | I want to change... | Edit this |
 |---|---|
-| Name, role or typing lines | `profile.json` |
-| Project card text | `profile.json`, under `projects` |
-| Project preview pictures | `docs/peek/`, then the `peek` name in `profile.json` |
-| Where a project card links | `README.md`, under PROJECTS |
-| The "About me" code | `README.md`, under MORE |
-| Contact links | `README.md`, under CONTACT |
-| Collapsible sections | `README.md`, under MORE |
-| The interactive page | `docs/index.html` (words), `docs/style.css` (looks), `docs/app.js` (behaviour) |
-| Colours | `scripts/update_profile.py`, the `THEMES` block near the top |
+| Name, role, introduction | `profile.json` |
+| Projects, earlier work, toolkit | `profile.json` |
+| Contact links | `profile.json`, under `contacts` |
+| Collapsible sections and headings | `README.md` |
+| Words on the portfolio page | `docs/index.html` |
+| Looks of the portfolio page | `docs/style.css` (colours are at the top) |
+| Colours of the profile images | `scripts/update_profile.py`, the `THEMES` block near the top |
 
-When you change words that appear in an image, also update that image's `alt="..."` text in
-`README.md`. Screen readers use it.
+The portfolio page has its own copy of your introduction and project descriptions in `docs/index.html`.
+If you change them in `profile.json`, change them there too.
 
 **Don't edit** anything between `START` and `END` comments, the files in `assets/`, or
 `docs/data.json`. They are overwritten every day.
@@ -35,28 +45,26 @@ When you change words that appear in an image, also update that image's `alt="..
 - Keep the quotes and commas exactly as they are. To put a quote mark inside text, write `\"`.
 - Keep the last item in a list without a comma after it.
 
-## Add a project
+## Projects
 
-1. Put a picture (`.jpg` or `.svg`, 16:9 works best) in `docs/peek/`.
-2. In `profile.json`, copy a block under `projects` and change its words. `"wide": true` makes a big card.
-3. In `README.md`, copy a card line under PROJECTS. The first project uses `project-1`, the second
-   `project-2`, and so on, in the same order as `profile.json`.
+Each block under `projects` becomes one entry. `card` picks its picture:
 
-The interactive page picks up the new project by itself.
+| `card` | Picture |
+|---|---|
+| `photos` | Your own pictures in turn. Put 16:9 `.jpg` files in `scripts/photos/` and list them under `photos`. |
+| `pipeline` | The answer-checking steps in Null-Delusions |
+| `tree` | The search tree in the checkers engine |
+
+For a new project, `photos` is the one to use. It also needs `facts`: up to three numbers with a label.
+
+When a project is online, put its address in `live`. A **Live demo** link then appears here, and a button
+appears on the portfolio page.
 
 ## Contribution numbers
 
 They come straight from GitHub and can't be typed in. To include work in private repositories, open your
 GitHub profile, click **Contribution settings** above the calendar, and turn on **Private contributions**.
 Visitors see only the counts, never the repository names.
-
-## Add a tech icon
-
-1. In `profile.json`, copy a line under `tech` and change the label. For `icon`, use a name from
-   `scripts/icons.json`. To add a new logo there, copy its path from [Simple Icons](https://simpleicons.org).
-   An unknown or empty name shows a small game-pad.
-2. In `README.md`, copy an icon line under TECH ICONS. A label such as `Gemini API` becomes the files
-   `icon-gemini-api-dark.svg` and `icon-gemini-api-light.svg`.
 
 ## Turn on blog posts
 
@@ -76,12 +84,8 @@ every day.
 ## If something breaks
 
 - **A red cross on the Actions tab:** open the failed run and read the last lines. The usual cause is a
-  missing comma or quote in `profile.json`.
-- **An old image still shows:** GitHub caches images. Wait a few minutes and refresh.
+  missing comma or quote in `profile.json`. Your live profile stays as it was.
+- **An old image still shows:** GitHub caches images. Wait five minutes and refresh.
 - **Undo a change:** open the file, click **History**, and copy back the older version.
 - **Daily updates stopped:** GitHub can pause schedules in inactive repositories. Open the Actions tab
   and click **Enable workflow**.
-
-## Credits
-
-Logos come from [Simple Icons](https://simpleicons.org) (CC0). They belong to their owners.

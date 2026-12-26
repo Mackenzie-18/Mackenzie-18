@@ -1,119 +1,115 @@
-<!-- New here? EDITING.md explains how to change every part of this page. -->
+<!-- New here? EDITING.md explains how to change every part of this page. Most words live in profile.json. -->
 
-<!-- ===== HEADER AND TAGLINE: edit the words in profile.json ===== -->
-<div align="center">
+<!-- TOP:START (automatic, from profile.json) -->
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/header-dark.svg"><img src="./assets/header-light.svg" width="100%" alt="Mackenzie Fernandes, Software developer. 3D graphics, AI tools and web apps"></picture>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/header-dark.svg"><img src="./assets/header-light.svg" width="100%" alt="Mackenzie Fernandes, Python &amp; JavaScript developer · 3D, AI and web"></picture>
+I build 3D graphics for the browser, tools around AI models, and the interfaces people use them through.
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/typing-dark.svg"><img src="./assets/typing-light.svg" width="480" alt="Zero rizz. 100% spaghetti code. In a toxic situationship with regex."></picture>
+[Portfolio](https://mackenzie-18.github.io/Mackenzie-18/) · [Instagram](https://www.instagram.com/ken18zzz/)
+<!-- TOP:END -->
 
-<a href="https://mackenzie-18.github.io/Mackenzie-18/"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/open-dark.svg"><img src="./assets/open-light.svg" width="300" alt="Open the interactive version"></picture></a>
+## Selected work
 
-</div>
+<!-- PROJECTS:START (automatic, from profile.json) -->
 
-<!-- ===== PROJECTS: edit the cards in profile.json, and the links here ===== -->
-## Projects
+### [f22-raptor](https://github.com/Mackenzie-18/f22-raptor)
 
-<p align="center">
-<a href="https://github.com/Mackenzie-18/f22-raptor"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/project-1-dark.svg"><img src="./assets/project-1-light.svg" width="820" alt="f22-raptor: An F-22 you can fly in the browser. Every panel is generated in code."></picture></a>
-<a href="https://github.com/Mackenzie-18/Null-Delusions"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/project-2-dark.svg"><img src="./assets/project-2-light.svg" width="268" alt="Null-Delusions: Gemini chat with a strict &quot;don't hallucinate&quot; prompt."></picture></a>
-<a href="https://github.com/Mackenzie-18/Checkers-by-Dev18"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/project-3-dark.svg"><img src="./assets/project-3-light.svg" width="268" alt="Checkers-by-Dev18: Checkers against a minimax opponent."></picture></a>
-<a href="https://github.com/Mackenzie-18/Python-Chatbot"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/project-4-dark.svg"><img src="./assets/project-4-light.svg" width="268" alt="Python-Chatbot: A talking chatbot from 2020."></picture></a>
-<a href="https://github.com/Mackenzie-18/Password-Generators"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/project-5-dark.svg"><img src="./assets/project-5-light.svg" width="268" alt="Password-Generators: Random passwords of any length."></picture></a>
-<a href="https://github.com/Mackenzie-18/Algorithms-etc"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/project-6-dark.svg"><img src="./assets/project-6-light.svg" width="268" alt="Algorithms-etc: Sorting and searching practice."></picture></a>
-<a href="https://github.com/Mackenzie-18/My-Personal-Website"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/project-7-dark.svg"><img src="./assets/project-7-light.svg" width="268" alt="My-Personal-Website: An early landing page experiment."></picture></a>
-</p>
+An interactive F-22A for the browser. No imported 3D models: every panel, tyre and flame is generated in JavaScript, then measured against published dimensions. Built with a team of AI coding agents working to a written contract.
 
-<!-- ===== ACTIVITY: automatic, nothing to edit ===== -->
+<a href="https://github.com/Mackenzie-18/f22-raptor"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/project-1-dark.svg"><img src="./assets/project-1-light.svg" width="100%" alt="f22-raptor. An interactive F-22A for the browser. No imported 3D models: every panel, tyre and flame is generated in JavaScript, then measured against published dimensions. Built with a team of AI coding agents working to a written contract."></picture></a>
+
+`JavaScript` `Three.js` `WebGL` · [Source](https://github.com/Mackenzie-18/f22-raptor)
+
+### [Null-Delusions](https://github.com/Mackenzie-18/Null-Delusions)
+
+A chat app that checks an AI model before trusting it. Code in a reply is parsed, failures are sent back, and answers that can be calculated are calculated. I made the interface; server and prompt by [dakshraheja123](https://github.com/dakshraheja123).
+
+<a href="https://github.com/Mackenzie-18/Null-Delusions"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/project-2-dark.svg"><img src="./assets/project-2-light.svg" width="100%" alt="Null-Delusions. A chat app that checks an AI model before trusting it. Code in a reply is parsed, failures are sent back, and answers that can be calculated are calculated. I made the interface; server and prompt by dakshraheja123."></picture></a>
+
+`Python` `FastAPI` `Gemini API` · [Source](https://github.com/Mackenzie-18/Null-Delusions)
+
+### [Checkers engine](https://github.com/Mackenzie-18/Checkers-by-Dev18)
+
+A minimax opponent that searches four moves ahead, written in Python with Pygame. [Play it in the browser](https://mackenzie-18.github.io/Mackenzie-18/#p3), with a live count of every position it evaluates.
+
+<a href="https://github.com/Mackenzie-18/Checkers-by-Dev18"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/project-3-dark.svg"><img src="./assets/project-3-light.svg" width="100%" alt="Checkers engine. A minimax opponent that searches four moves ahead, written in Python with Pygame. Play it in the browser, with a live count of every position it evaluates."></picture></a>
+
+`Python` `Pygame` · [Source](https://github.com/Mackenzie-18/Checkers-by-Dev18)
+
+<!-- PROJECTS:END -->
+
+## Toolkit
+
+<!-- TOOLKIT:START (automatic, from profile.json) -->
+
+| Area | Tools | Used in |
+|---|---|---|
+| 3D graphics | **Three.js, WebGL** | f22-raptor, and the model viewer on my site |
+| Interfaces | **JavaScript, HTML, CSS** | Null-Delusions, f22-raptor, my site |
+| Servers and AI | **Python, FastAPI, Gemini API** | Null-Delusions |
+| Algorithms | **Python, Pygame** | Checkers engine |
+| Automation | **Git, GitHub Actions** | This profile, tested and rebuilt daily |
+
+<!-- TOOLKIT:END -->
+
 ## Activity
 
-<p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/snake-dark.svg"><img src="./assets/snake-light.svg" width="820" alt="3D calendar of contributions in the last 12 months, with a snake eating the active days"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/stats-dark.svg"><img src="./assets/stats-light.svg" width="405" alt="Contribution and streak totals. The same numbers are listed as text under More."></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/languages-dark.svg"><img src="./assets/languages-light.svg" width="405" alt="Languages in public repositories. The same numbers are listed as text under More."></picture>
-</p>
-
 <!-- ACTIVITY:START (automatic, edits here are overwritten) -->
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/activity-dark.svg"><img src="./assets/activity-light.svg" width="100%" alt="Contribution calendar and languages. The same numbers are listed as text under Activity in numbers."></picture>
+
+- Last pushed to [Null-Delusions](https://github.com/Mackenzie-18/Null-Delusions) · 26 Dec 2026
 - Last pushed to [f22-raptor](https://github.com/Mackenzie-18/f22-raptor) · 24 Dec 2026
 - Open-sourced [f22-raptor](https://github.com/Mackenzie-18/f22-raptor) · 24 Dec 2026
-- Last pushed to [Null-Delusions](https://github.com/Mackenzie-18/Null-Delusions) · 16 Sep 2026
-- Last pushed to [devjams-demo](https://github.com/Mackenzie-18/devjams-demo) · 26 Aug 2026
+- Last pushed to [My-Personal-Website](https://github.com/Mackenzie-18/My-Personal-Website) · 22 Oct 2020
+
 <!-- ACTIVITY:END -->
 
 <!-- BLOG:START (automatic, appears once you set blog_feed in profile.json) -->
 <!-- BLOG:END -->
 
-<!-- ===== TECH ICONS: add new ones in profile.json first, then add a line here ===== -->
-## Stack
-
-<p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/icon-python-dark.svg"><img src="./assets/icon-python-light.svg" width="76" alt="Python"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/icon-javascript-dark.svg"><img src="./assets/icon-javascript-light.svg" width="76" alt="JavaScript"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/icon-three-js-dark.svg"><img src="./assets/icon-three-js-light.svg" width="76" alt="Three.js"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/icon-webgl-dark.svg"><img src="./assets/icon-webgl-light.svg" width="76" alt="WebGL"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/icon-fastapi-dark.svg"><img src="./assets/icon-fastapi-light.svg" width="76" alt="FastAPI"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/icon-gemini-api-dark.svg"><img src="./assets/icon-gemini-api-light.svg" width="76" alt="Gemini API"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/icon-pygame-dark.svg"><img src="./assets/icon-pygame-light.svg" width="76" alt="Pygame"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/icon-html-dark.svg"><img src="./assets/icon-html-light.svg" width="76" alt="HTML"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/icon-css-dark.svg"><img src="./assets/icon-css-light.svg" width="76" alt="CSS"></picture>
-</p>
-
 <!-- ===== MORE: each <details> block is one collapsible section ===== -->
-## More
-
 <details>
-<summary><b>About me, in code</b></summary>
+<summary>Earlier work</summary>
 
-```python
-class Mackenzie:
-    handle   = "Mackenzie-18"
-    builds   = ["3D for the browser", "AI chat apps", "small games"]
-    featured = "f22-raptor"
-    nemesis  = "regex"
+<!-- EARLIER:START (automatic, from profile.json) -->
 
-    def code_style(self):
-        return "100% spaghetti"
-```
+- [Python-Chatbot](https://github.com/Mackenzie-18/Python-Chatbot): A talking command-line chatbot. Python, 2020.
+- [Password-Generators](https://github.com/Mackenzie-18/Password-Generators): Random passwords of any length. Python, 2020.
+- [Algorithms-etc](https://github.com/Mackenzie-18/Algorithms-etc): Sorting, searching and file handling practice. Python, 2020.
+- [My-Personal-Website](https://github.com/Mackenzie-18/My-Personal-Website): A first landing page. HTML, CSS and JavaScript, 2020.
+
+<!-- EARLIER:END -->
 
 </details>
 
 <details>
-<summary><b>Stats as text</b></summary>
+<summary>Activity in numbers</summary>
 <!-- STATS:START (automatic, edits here are overwritten) -->
 
-| Stat | Value |
+| Measure | Value |
 |---|---|
-| Contributions, last 12 months | 22 |
-| Contributions, all time | 45 |
+| Contributions, last 12 months | 21 |
+| Contributions, all time | 44 |
 | Current streak | 1 |
 | Longest streak | 3 |
-| Public repositories | 9 |
-| Stars | 0 |
-| Python | 12.0% of public code |
-| HTML | 34.1% of public code |
-| CSS | 3.0% of public code |
+| Public repositories | 8 |
 | JavaScript | 46.9% of public code |
+| HTML | 34.1% of public code |
+| Python | 12.0% of public code |
+| CSS | 3.0% of public code |
 | Other | 4.1% of public code |
 
 <!-- STATS:END -->
 </details>
 
 <details>
-<summary><b>How this page works</b></summary>
+<summary>How this page is made</summary>
 
-A small Python script in this repository redraws everything daily with GitHub Actions. No outside stats services are used. See [EDITING.md](./EDITING.md).
+A tested Python script with no dependencies redraws the images and lists every day with GitHub Actions. No outside stats services are used. The aircraft at the top is drawn from the real geometry in f22-raptor. See [EDITING.md](./EDITING.md).
 
 </details>
 
-<!-- ===== CONTACT: add or remove links here ===== -->
-<p align="center">
-<a href="https://www.instagram.com/ken18zzz/"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/icon-instagram-dark.svg"><img src="./assets/icon-instagram-light.svg" width="76" alt="Instagram: ken18zzz"></picture></a>
-</p>
-
-<div align="center">
-
 <!-- UPDATED:START (automatic) -->
-<sub>Last updated 26 Dec 2026 by GitHub Actions</sub>
+<sub>Updated 26 Dec 2026 by GitHub Actions</sub>
 <!-- UPDATED:END -->
-
-</div>
