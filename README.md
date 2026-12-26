@@ -83,8 +83,8 @@ class Mackenzie:
 
 | Stat | Value |
 |---|---|
-| Contributions, last 12 months | 15 |
-| Contributions, all time | 38 |
+| Contributions, last 12 months | 22 |
+| Contributions, all time | 45 |
 | Current streak | 1 |
 | Longest streak | 3 |
 | Public repositories | 9 |
