@@ -30,9 +30,9 @@ A scroll-driven 3D history of physics. One apple falls through ten eras, ripens 
 
 ### [Null-Delusions](https://github.com/Mackenzie-18/Null-Delusions)
 
-A chat app that checks an AI model before trusting it. Code in a reply is parsed, failures are sent back, and answers that can be calculated are calculated. I made the interface; server and prompt by [dakshraheja123](https://github.com/dakshraheja123).
+A chat app that checks an AI model before trusting it. Code in a reply is parsed, failures are sent back, and answers that can be calculated are calculated. [Try its terminal](https://mackenzie-18.github.io/Mackenzie-18/#p2), which replays real output. I made the interface; server and prompt by [dakshraheja123](https://github.com/dakshraheja123).
 
-<a href="https://github.com/Mackenzie-18/Null-Delusions"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/project-3-dark.svg"><img src="./assets/project-3-light.svg" width="100%" alt="Null-Delusions. A chat app that checks an AI model before trusting it. Code in a reply is parsed, failures are sent back, and answers that can be calculated are calculated. I made the interface; server and prompt by dakshraheja123."></picture></a>
+<a href="https://github.com/Mackenzie-18/Null-Delusions"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/project-3-dark.svg"><img src="./assets/project-3-light.svg" width="100%" alt="Null-Delusions. A chat app that checks an AI model before trusting it. Code in a reply is parsed, failures are sent back, and answers that can be calculated are calculated. Try its terminal, which replays real output. I made the interface; server and prompt by dakshraheja123."></picture></a>
 
 `Python` `FastAPI` `Gemini API` · [Source](https://github.com/Mackenzie-18/Null-Delusions)
 
@@ -102,11 +102,11 @@ A minimax opponent that searches four moves ahead, written in Python with Pygame
 | Current streak | 1 |
 | Longest streak | 3 |
 | Public repositories | 9 |
-| JavaScript | 79.6% of public code |
-| HTML | 10.9% of public code |
-| Python | 3.2% of public code |
-| CSS | 5.2% of public code |
-| Other | 1.1% of public code |
+| JavaScript | 78.0% of public code |
+| HTML | 10.6% of public code |
+| Python | 5.4% of public code |
+| CSS | 5.1% of public code |
+| Other | 1.0% of public code |
 
 <!-- STATS:END -->
 </details>
