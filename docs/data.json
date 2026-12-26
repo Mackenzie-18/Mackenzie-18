@@ -29,13 +29,13 @@
  "toolkit": [
   {
    "area": "3D graphics",
-   "tools": "Three.js, WebGL",
-   "used": "f22-raptor, and the model viewer on my site"
+   "tools": "Three.js, WebGL, GSAP",
+   "used": "f22-raptor, The Fall, and the model viewer on my site"
   },
   {
    "area": "Interfaces",
    "tools": "JavaScript, HTML, CSS",
-   "used": "Null-Delusions, f22-raptor, my site"
+   "used": "Null-Delusions, The Fall, f22-raptor, my site"
   },
   {
    "area": "Servers and AI",
@@ -50,13 +50,17 @@
   {
    "area": "Automation",
    "tools": "Git, GitHub Actions",
-   "used": "This profile, tested and rebuilt daily"
+   "used": "This profile, tested and rebuilt daily, and publishing The Fall"
   }
  ],
  "projects": [
   {
    "repo": "f22-raptor",
    "live": "https://mackenzie-18.github.io/f22-raptor/"
+  },
+  {
+   "repo": "the-fall",
+   "live": "https://mackenzie-18.github.io/the-fall/"
   },
   {
    "repo": "Null-Delusions",
@@ -74,14 +78,14 @@
    "url": "https://www.instagram.com/ken18zzz/"
   }
  ],
- "all": 47,
- "year": 24,
- "repos": 8,
+ "all": 51,
+ "year": 28,
+ "repos": 9,
  "updated": "2026-12-26",
  "days": {
   "2026-09-16": 1,
   "2026-09-17": 1,
   "2026-12-24": 3,
-  "2026-12-26": 19
+  "2026-12-26": 23
  }
 }
