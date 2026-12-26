@@ -16,9 +16,9 @@ I build 3D graphics for the browser, tools around AI models, and the interfaces 
 
 An interactive F-22A for the browser. No imported 3D models: every panel, tyre and flame is generated in JavaScript, then measured against published dimensions. Built with a team of AI coding agents working to a written contract.
 
-<a href="https://github.com/Mackenzie-18/f22-raptor"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/project-1-dark.svg"><img src="./assets/project-1-light.svg" width="100%" alt="f22-raptor. An interactive F-22A for the browser. No imported 3D models: every panel, tyre and flame is generated in JavaScript, then measured against published dimensions. Built with a team of AI coding agents working to a written contract."></picture></a>
+<a href="https://mackenzie-18.github.io/f22-raptor/"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/project-1-dark.svg"><img src="./assets/project-1-light.svg" width="100%" alt="f22-raptor. An interactive F-22A for the browser. No imported 3D models: every panel, tyre and flame is generated in JavaScript, then measured against published dimensions. Built with a team of AI coding agents working to a written contract."></picture></a>
 
-`JavaScript` `Three.js` `WebGL` · [Source](https://github.com/Mackenzie-18/f22-raptor)
+`JavaScript` `Three.js` `WebGL` · [Live demo](https://mackenzie-18.github.io/f22-raptor/) · [Source](https://github.com/Mackenzie-18/f22-raptor)
 
 ### [Null-Delusions](https://github.com/Mackenzie-18/Null-Delusions)
 
@@ -89,8 +89,8 @@ A minimax opponent that searches four moves ahead, written in Python with Pygame
 
 | Measure | Value |
 |---|---|
-| Contributions, last 12 months | 23 |
-| Contributions, all time | 46 |
+| Contributions, last 12 months | 24 |
+| Contributions, all time | 47 |
 | Current streak | 1 |
 | Longest streak | 3 |
 | Public repositories | 8 |
