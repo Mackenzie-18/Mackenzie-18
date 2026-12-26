@@ -34,6 +34,10 @@
 </p>
 
 <!-- ACTIVITY:START (automatic, edits here are overwritten) -->
+- Last pushed to [f22-raptor](https://github.com/Mackenzie-18/f22-raptor) · 24 Dec 2026
+- Open-sourced [f22-raptor](https://github.com/Mackenzie-18/f22-raptor) · 24 Dec 2026
+- Last pushed to [Null-Delusions](https://github.com/Mackenzie-18/Null-Delusions) · 16 Sep 2026
+- Last pushed to [devjams-demo](https://github.com/Mackenzie-18/devjams-demo) · 26 Aug 2026
 <!-- ACTIVITY:END -->
 
 <!-- BLOG:START (automatic, appears once you set blog_feed in profile.json) -->
@@ -76,6 +80,21 @@ class Mackenzie:
 <details>
 <summary><b>Stats as text</b></summary>
 <!-- STATS:START (automatic, edits here are overwritten) -->
+
+| Stat | Value |
+|---|---|
+| Contributions, last 12 months | 15 |
+| Contributions, all time | 38 |
+| Current streak | 1 |
+| Longest streak | 3 |
+| Public repositories | 9 |
+| Stars | 0 |
+| Python | 12.0% of public code |
+| HTML | 34.1% of public code |
+| CSS | 3.0% of public code |
+| JavaScript | 46.9% of public code |
+| Other | 4.1% of public code |
+
 <!-- STATS:END -->
 </details>
 
@@ -94,6 +113,7 @@ A small Python script in this repository redraws everything daily with GitHub Ac
 <div align="center">
 
 <!-- UPDATED:START (automatic) -->
+<sub>Last updated 26 Dec 2026 by GitHub Actions</sub>
 <!-- UPDATED:END -->
 
 </div>
