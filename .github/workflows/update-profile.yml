@@ -8,6 +8,7 @@ on:
     paths:
       - profile.json
       - scripts/**
+      - docs/peek/**
       - .github/workflows/update-profile.yml
 
 permissions: {}                # nothing by default; the job asks for what it needs
@@ -31,7 +32,7 @@ jobs:
 
       - name: Save changes
         run: |
-          git add README.md assets
+          git add README.md assets docs/data.json
           if git diff --cached --quiet; then
             echo "Nothing changed."
             exit 0
