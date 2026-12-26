@@ -1,64 +1,87 @@
 {
  "username": "Mackenzie-18",
- "name": "Mackenzie Fernandes",
- "role": "Python & JavaScript developer · 3D, AI and web",
- "projects": [
-  {
-   "repo": "f22-raptor",
-   "text": "An F-22 you can fly in the browser. Every panel is generated in code.",
-   "tags": "JavaScript · Three.js · WebGL",
-   "peek": "f22-raptor.jpg",
-   "wide": true
-  },
-  {
-   "repo": "Null-Delusions",
-   "text": "Gemini chat with a strict \"don't hallucinate\" prompt.",
-   "tags": "Python · FastAPI · Gemini API",
-   "peek": "null-delusions.jpg"
-  },
-  {
-   "repo": "Checkers-by-Dev18",
-   "text": "Checkers against a minimax opponent.",
-   "tags": "Python · Pygame",
-   "peek": "checkers-by-dev18.svg"
-  },
+ "earlier": [
   {
    "repo": "Python-Chatbot",
-   "text": "A talking chatbot from 2020.",
+   "text": "A talking command-line chatbot.",
    "tags": "Python",
-   "peek": "python-chatbot.svg"
+   "year": 2020
   },
   {
    "repo": "Password-Generators",
    "text": "Random passwords of any length.",
    "tags": "Python",
-   "peek": "password-generators.svg"
+   "year": 2020
   },
   {
    "repo": "Algorithms-etc",
-   "text": "Sorting and searching practice.",
+   "text": "Sorting, searching and file handling practice.",
    "tags": "Python",
-   "peek": "algorithms-etc.svg"
+   "year": 2020
   },
   {
    "repo": "My-Personal-Website",
-   "text": "An early landing page experiment.",
-   "tags": "HTML · CSS · JavaScript",
-   "peek": "my-personal-website.jpg"
+   "text": "A first landing page.",
+   "tags": "HTML, CSS and JavaScript",
+   "year": 2020
   }
  ],
- "all": 45,
- "year": 22,
- "active": 5,
- "longest": 3,
- "current": 1,
- "repos": 9,
+ "toolkit": [
+  {
+   "area": "3D graphics",
+   "tools": "Three.js, WebGL",
+   "used": "f22-raptor, and the model viewer on my site"
+  },
+  {
+   "area": "Interfaces",
+   "tools": "JavaScript, HTML, CSS",
+   "used": "Null-Delusions, f22-raptor, my site"
+  },
+  {
+   "area": "Servers and AI",
+   "tools": "Python, FastAPI, Gemini API",
+   "used": "Null-Delusions"
+  },
+  {
+   "area": "Algorithms",
+   "tools": "Python, Pygame",
+   "used": "Checkers engine"
+  },
+  {
+   "area": "Automation",
+   "tools": "Git, GitHub Actions",
+   "used": "This profile, tested and rebuilt daily"
+  }
+ ],
+ "projects": [
+  {
+   "repo": "f22-raptor",
+   "live": ""
+  },
+  {
+   "repo": "Null-Delusions",
+   "live": ""
+  },
+  {
+   "repo": "Checkers-by-Dev18",
+   "live": ""
+  }
+ ],
+ "contacts": [
+  {
+   "label": "Instagram",
+   "text": "ken18zzz",
+   "url": "https://www.instagram.com/ken18zzz/"
+  }
+ ],
+ "all": 44,
+ "year": 21,
+ "repos": 8,
  "updated": "2026-12-26",
  "days": {
-  "2026-08-26": 2,
   "2026-09-16": 1,
   "2026-09-17": 1,
   "2026-12-24": 3,
-  "2026-12-26": 15
+  "2026-12-26": 16
  }
 }
