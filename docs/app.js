@@ -45,26 +45,42 @@ $$('.scenes').forEach(box => {
 $$('#rounds li').forEach((li, i) => { const bar = el('i'); bar.style.setProperty('--n', li.dataset.n); bar.style.setProperty('--i', i); li.prepend(bar); });
 new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { es[0].target.classList.add('in'); o.disconnect(); } }, { threshold: .6 }).observe($('#rounds'));
 
-/* ---------- Null-Delusions walkthrough ---------- */
-const CASES = {
-  count: [['Add context', 'Installed library details are attached when a message mentions them. None needed here.'],
-    ['Ask Gemini', 'The prompt asks for a program, not a guess.', 'print(sum("l" in m.lower()\n  for m in months))'],
-    ['Check syntax', 'The code is parsed into a syntax tree. It is valid.'], ['Run it', 'A separate Python process, stopped after 10 seconds.'], ['Reply', 'The calculated output is shown.', 'Python calculated output- 2']],
-  broken: [['Ask Gemini', 'The reply contains a code block.', 'for m in months print(m)'], ['Check syntax', 'Parsing fails, and the exact line is known.', 'line 1: invalid syntax'],
-    ['Send it back', 'The error goes to the model, up to two times.'], ['Check again', 'The corrected code parses.', 'for m in months: print(m)'], ['Reply', 'Still broken after two retries? The app says so instead of showing it.']],
-  code: [['Add context', 'Installed library details are attached when a message mentions them. None needed here.'], ['Ask Gemini', 'The reply contains the function.', 's[::-1]'],
-    ['Check syntax', 'The code is parsed into a syntax tree. It is valid.'], ['Skip running', 'You asked for code, so it is shown and not run.'], ['Reply', 'The code appears with a copy button.']],
-};
-const cases = $$('[data-case]'); let timers = [];
-function trace(name, instant) {
-  timers.forEach(clearTimeout); timers = [];
-  const items = CASES[name].map(([title, body, code]) => el('li', {}, el('b', { textContent: title }), el('span', { textContent: body }), ...(code ? [el('code', { textContent: code })] : [])));
-  $('#trace').replaceChildren(...items);
-  items.forEach((li, i) => instant || still ? li.classList.add('on') : timers.push(setTimeout(() => li.classList.add('on'), 120 + i * 520)));
+/* ---------- Null-Delusions terminal: replays docs/terminal.json ---------- */
+const screen = $('#screen'), secs = ms => `${(ms / 1000).toFixed(1)} s`;
+function lines({ question, steps, reply }) {
+  const out = [['you', 'You:', question]]; let sent = 0, code = ''; const ran = steps.some(s => s.kind === 'run');
+  for (const s of steps) {
+    if (s.kind === 'context') out.push(['step', 'context', s.added ? 'facts about the installed library attached' : 'nothing to attach']);
+    if (s.kind === 'reply') { out.push(['step', 'gemini', `${s.code ? 'replied with a program' : 'replied'} after ${secs(s.ms - sent)}`]); if (ran && s.code && s.code !== code) out.push(['code', '', s.code]); code = s.code; }
+    if (s.kind === 'check') out.push(s.ok ? ['step', 'syntax', s.blocks ? 'code is valid' : 'no code to check'] : ['step bad', 'syntax', `sent back to Gemini: ${s.error}`]);
+    if (s.kind === 'run') out.push(['step', 'python', 'program run in a separate process']);
+    sent = s.ms;
+  }
+  if (code && !ran) out.push(['step', 'python', 'not run, because you asked for code']);
+  return [...out, ['answer', '', reply]];
 }
-cases.forEach(b => b.addEventListener('click', () => { press(cases, b); trace(b.dataset.case); }));
-trace('count', true);
-new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { trace($('[data-case][aria-pressed=true]').dataset.case); o.disconnect(); } }, { threshold: .7 }).observe($('#trace'));
+fetch('terminal.json').then(r => r.ok ? r.json() : Promise.reject()).then(({ recorded, runs }) => {
+  const tidy = t => t.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(); let timers = [];
+  const add = ([kind, name, body]) => { screen.append(el('p', { className: kind + (name ? '' : ' wide') }, ...(name ? [el('b', { textContent: name })] : []), el('span', { textContent: body }))); screen.scrollTop = screen.scrollHeight; };
+  const stop = () => { timers.forEach(clearTimeout); timers = []; };
+  const buttons = runs.map((run, i) => el('button', { type: 'button', textContent: run.question, onclick: () => play(i) })); $('#asks').append(...buttons);
+  function play(i) {
+    stop(); press(buttons, buttons[i]); screen.replaceChildren(); let at = 0;
+    for (const line of lines(runs[i])) { if (still) { add(line); continue; } timers.push(setTimeout(add, at, line)); at += line[1] === 'context' ? 900 : 450; }
+  }
+  const say = body => { stop(); add(['step wide', '', body]); };
+  $('#prompt').addEventListener('submit', e => {
+    e.preventDefault(); const raw = $('#ask').value.trim(), t = tidy(raw); $('#ask').value = ''; if (!t) return;
+    if (t === 'clear') { stop(); screen.replaceChildren(); return; }
+    const i = /^\d+$/.test(t) ? t - 1 : runs.findIndex(r => tidy(r.question) === t);
+    if (runs[i]) return play(i);
+    stop(); add(['you', 'You:', raw]);
+    say((t === 'help' ? '' : 'This page replays recorded answers, so it can only answer these. Run the project yourself to ask anything.\n') + runs.map((r, n) => `${n + 1}  ${r.question}`).join('\n') + '\nclear  empties the screen');
+  });
+  $('#recorded').textContent = `, recorded on ${new Date(recorded + 'T12:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}`;
+  $('#ask').placeholder = `Type 1 to ${runs.length}, or help`;
+  new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { if (!screen.childElementCount) play(0); o.disconnect(); } }, { threshold: .5 }).observe(screen);
+}).catch(() => { $('.talk').hidden = true; });
 
 /* ---------- checkers ---------- */
 {

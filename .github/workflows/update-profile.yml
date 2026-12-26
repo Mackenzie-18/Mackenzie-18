@@ -8,6 +8,7 @@ on:
     paths:
       - profile.json
       - scripts/**
+      - docs/terminal.json
       - .github/workflows/update-profile.yml
 
 permissions: {}                # nothing by default; the job asks for what it needs

@@ -69,15 +69,17 @@ thead th{color:var(--soft);font-size:.88rem}td{font-family:var(--head)}.off td:l
 #rounds i{display:block;background:var(--ink);height:calc(var(--n)*6px + 2px);margin:2px 0 6px;transform-origin:bottom}
 #rounds.in i{animation:grow .6s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:calc(var(--i)*70ms)}@keyframes grow{from{transform:scaleY(0)}}
 
-.trace{display:grid;gap:4px}.trace .tabs{margin-top:8px}.trace .tabs button{text-align:left}
-#trace{display:grid;grid-template-columns:repeat(5,1fr);margin:28px 0 14px;min-height:190px}
-#trace li{position:relative;padding:22px 18px 0 0;border-top:2px solid var(--line);opacity:.45;transition:opacity .3s}
-#trace li::before{content:"";position:absolute;left:0;top:-7px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--line);transition:.3s}
-#trace li::after{content:"";position:absolute;left:0;top:-2px;height:2px;width:100%;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .4s}
-#trace li.on{opacity:1}#trace li.on::before{background:var(--accent);border-color:var(--accent);z-index:1}#trace li.on:not(:last-child)::after{transform:none}
-#trace li:last-child{border-color:transparent}
-#trace b{display:block;font-weight:600}#trace span{display:block;color:var(--soft);font-size:.92rem;line-height:1.45}
-#trace code{display:inline-block;margin-top:6px;font:.84rem/1.45 "Cascadia Code",Consolas,Menlo,monospace;color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere}
+/* The terminal stays dark in both themes. */
+.talk{display:grid;gap:14px}.talk .tabs{margin-top:0}.talk .tabs button{text-align:left}
+.term{background:#0a0c0e;color:#eef1f3;border:1px solid var(--line);border-radius:6px;overflow:hidden;font:.92rem/1.6 "Cascadia Code",Consolas,Menlo,monospace;color-scheme:dark}
+.term .title{padding:9px 18px;border-bottom:1px solid #2a3036;color:#a1abb4;font-size:.84rem}
+#screen{height:470px;overflow:auto;padding:16px 18px;overflow-wrap:anywhere;white-space:pre-wrap}#screen:focus-visible{outline-offset:-3px}
+#screen p{display:grid;grid-template-columns:8ch 1fr;gap:0 1ch}#screen p b{font-weight:400;color:#a1abb4}#screen p.wide{display:block}
+#screen .you{color:#ff7a3d;margin-top:1.2em}#screen .you:first-child{margin-top:0}#screen .you b{color:inherit}#screen .step{color:#a1abb4}
+#screen .code{color:#c9d1d8;border-left:2px solid #2a3036;padding-left:1.5ch;margin:4px 0 4px 9ch}#screen .bad{color:#ffb08a}
+#screen .answer{margin-top:.5em;font-weight:600}
+#prompt{display:flex;gap:1ch;padding:10px 18px;border-top:1px solid #2a3036;color:#ff7a3d}
+#ask{flex:1;min-width:0;background:none;border:0;padding:4px 0;color:#eef1f3;font:inherit}#ask::placeholder{color:#8d98a2}
 
 .game{display:grid;grid-template-columns:minmax(0,540px) minmax(0,1fr);gap:28px 64px;align-items:center}
 #board{display:grid;grid-template-columns:repeat(8,1fr);aspect-ratio:1;border:1px solid var(--line);background:var(--panel)}
@@ -109,18 +111,17 @@ footer{padding:72px clamp(18px,4vw,64px) 40px;color:var(--soft);font-size:.92rem
   .hero{grid-template-columns:1fr;padding-top:36px;gap:12px}.stage{margin:0;min-height:0}#jet{min-height:0;height:74vw;flex:none}
   figcaption{justify-content:flex-start}.stage .note{text-align:left}
   .head,.columns,.game{grid-template-columns:1fr}.head h2{grid-row:auto;margin-bottom:6px}
-  #trace{grid-template-columns:1fr;min-height:0}#trace li,#trace li:last-child{border:0;border-left:2px solid var(--line);padding:0 0 22px 22px}
-  #trace li:last-child{border-color:transparent}#trace li::before{left:-7px;top:4px}#trace li::after{left:-2px;top:8px;width:2px;height:100%;transform:scaleY(0);transform-origin:top}
 }
 @media (max-width:620px){
   .bar{gap:14px}.brand{display:none}nav{gap:18px;margin-right:auto}nav a{font-size:.92rem}
   .list li{grid-template-columns:1fr}.columns .facts{grid-template-columns:1fr}.kit th{width:36%}
   .frame{aspect-ratio:4/3}
+  .term{font-size:.82rem}#screen{height:440px;padding:14px 12px}#prompt,.term .title{padding-inline:12px}#screen .code{margin-left:0}#ask{font-size:16px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
 @media print{
   :root,[data-theme]{--bg:#fff;--panel:#fff;--ink:#000;--soft:#333;--line:#bbb;--accent:#b63d07}
-  body{font-size:10.5pt;line-height:1.4}.bar,.stage,.scenes,.trace,.game,#activity,footer,#print,.button,.rounds,.credit+.go,.skip{display:none!important}
+  body{font-size:10.5pt;line-height:1.4}.bar,.stage,.scenes,.talk,.game,#activity,footer,#print,.button,.rounds,.credit+.go,.skip{display:none!important}
   .hero{display:block;min-height:0;padding:0}h1{font-size:32pt}h1 br{display:none}h2{font-size:15pt}.lead{margin:8pt 0}
   .project{padding:14pt 0 0;break-inside:avoid}.head{margin-bottom:6pt;padding-top:8pt}.columns{margin-top:6pt;gap:8pt 24pt}
   .list .paper{display:grid}

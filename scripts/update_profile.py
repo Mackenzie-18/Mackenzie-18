@@ -13,6 +13,7 @@ import json
 import os
 import re
 import sys
+import textwrap
 import urllib.request
 import xml.etree.ElementTree as ET
 from html import escape
@@ -204,25 +205,56 @@ def draw_photos(p, t):
     return svg(860, 530, f'{p["title"]}: ' + ", ".join(label for _, label in shots), body, css)
 
 
-def draw_pipeline(p, t):
-    """How a reply is checked before it is shown."""
-    steps = [("Message", "plus library facts"), ("Gemini", "writes a reply"), ("Syntax check", "code is parsed"),
-             ("Run", "10 second limit"), ("Answer", "calculated")]
-    w, gap, body = 148, 30, ""
-    line = f'fill="none" stroke="{t["soft"]}" stroke-width="1.6"'
-    for i, (name, note) in enumerate(steps):
-        x, hot = i * (w + gap), i in (2, 3)
-        body += (f'<rect x="{x + 1}" y="22" width="{w - 2}" height="86" rx="6" fill="none" '
-                 f'stroke="{t["accent"] if hot else t["line"]}" stroke-width="1.6"/>')
-        body += text(x + w / 2, 60, name, 20, t["ink"], 'text-anchor="middle" font-weight="600"')
-        body += text(x + w / 2, 86, note, 15.5, t["soft"], 'text-anchor="middle"')
-        if i:
-            body += f'<path d="M{x - gap + 5} 65h{gap - 11}m-6-5 6 5-6 5" {line}/>'
-    a, b = 2 * (w + gap) + w / 2, (w + gap) + w / 2
-    body += f'<path d="M{a} 114v32H{b}v-26m-5 7 5-7 5 7" {line}/>'
-    body += text((a + b) / 2, 172, "invalid code goes back, up to twice", 16, t["soft"], 'text-anchor="middle"')
-    return svg(860, 186, f'{p["title"]}: a message goes to Gemini, code in the reply is parsed, sent back if invalid, '
-               "run with a time limit, and the calculated answer is shown", body)
+MONO = "'Cascadia Code',Consolas,Menlo,'DejaVu Sans Mono',monospace"
+
+
+def session(run, width=88, most=7):
+    """One recorded question as (style, text) lines for the terminal picture."""
+    out, sent, code = [("you", "You: " + run["question"])], 0, ""
+    ran = any(s["kind"] == "run" for s in run["steps"])
+    for s in run["steps"]:
+        if s["kind"] == "context":
+            out.append(("step", "context  " + ("facts about the installed library attached" if s["added"] else "nothing to attach")))
+        elif s["kind"] == "reply":
+            out.append(("step", f'gemini   {"replied with a program" if s["code"] else "replied"} after {(s["ms"] - sent) / 1000:.1f} s'))
+            if ran and s["code"] and s["code"] != code:
+                rows = [r for r in s["code"].splitlines() if r.strip() and not r.strip().startswith("#")]
+                keep = len(rows) if len(rows) <= most + 1 else most
+                out += [("code", "  " + r) for r in rows[:keep]]
+                if len(rows) > keep:
+                    out.append(("step", f"  ... {len(rows) - most} more lines"))
+            code = s["code"]
+        elif s["kind"] == "check":
+            out.append(("step", "syntax   " + (("code is valid" if s["blocks"] else "no code to check") if s["ok"] else "sent back to Gemini")))
+        elif s["kind"] == "run":
+            out.append(("step", "python   program run in a separate process"))
+        sent = s["ms"]
+    if code and not ran:
+        out.append(("step", "python   not run, because you asked for code"))
+    answer = [r for line in run["reply"].splitlines() for r in (textwrap.wrap(line, width) or [])]
+    out += [("answer", r) for r in answer[:4]]
+    return [(kind, r if len(r) <= width else r[:width - 3] + "...") for kind, r in out]
+
+
+def draw_terminal(p, t):
+    """Animation 3 of 3: recorded Null-Delusions sessions, one after another."""
+    runs = json.loads((ROOT / "docs" / "terminal.json").read_text(encoding="utf-8"))["runs"]
+    shown = [session(runs[i]) for i in p["sessions"]]
+    rows, secs = max(map(len, shown)), 9
+    total, h = secs * len(shown), 76 + rows * 25
+    ink = {"you": "#ff7a3d", "step": "#a1abb4", "code": "#c9d1d8", "answer": "#eef1f3"}
+    body = (f'<rect x="1" y="1" width="858" height="{h - 2}" rx="7" fill="#0a0c0e" stroke="{t["line"]}"/>'
+            '<path d="M1 38h858" stroke="#2a3036"/>' + text(20, 25, "null-delusions", 14, "#a1abb4", font=MONO))
+    css = ".l{animation-duration:%ds;animation-iteration-count:infinite;animation-timing-function:step-end}" % total
+    for i, lines in enumerate(shown):
+        for j, (kind, line) in enumerate(lines):
+            on, off = 100 * (i * secs + j * .3) / total, 100 * (i + 1) * secs / total
+            name = f"l{i}-{j}"
+            body += text(20, 68 + j * 25, line, 15.5, ink[kind], f'class="l" xml:space="preserve" opacity="{0 if i else 1}" style="animation-name:{name}"'
+                         + (' font-weight="600"' if kind == "answer" else ""), MONO)
+            css += f"@keyframes {name}{{0%{{opacity:{0 if on else 1}}}{on:.2f}%{{opacity:1}}" + (f"{off:.2f}%{{opacity:0}}" if off < 100 else "") + "}"
+    css += "@media (prefers-reduced-motion:reduce){.l{animation:none}}"
+    return svg(860, h, f'{p["title"]} terminal: ' + " ".join(f'{runs[i]["question"]} {runs[i]["reply"]}' for i in p["sessions"]), body, css)
 
 
 def draw_tree(p, t):
@@ -249,11 +281,11 @@ def draw_tree(p, t):
     return svg(860, 220, f'{p["title"]}: diagram of a search four moves deep with the best line highlighted', body)
 
 
-CARDS = {"photos": draw_photos, "pipeline": draw_pipeline, "tree": draw_tree, "strip": draw_strip}
+CARDS = {"photos": draw_photos, "terminal": draw_terminal, "tree": draw_tree, "strip": draw_strip}
 
 
 def draw_activity(s, t, today):
-    """Animation 3 of 3: the last 12 months fill in from left to right, once."""
+    """The last 12 months. A still picture, so the page keeps to three animations."""
     start = today - dt.timedelta(days=(today.weekday() + 1) % 7, weeks=52)
     body, step, month = "", 16.2, None
     for c in range(53):
@@ -269,7 +301,7 @@ def draw_activity(s, t, today):
             n = s["days"].get(day.isoformat(), 0)
             fill = f'fill="{t["accent"]}" opacity="{min(1, .5 + n * .1):.1f}"' if n else f'fill="{t["empty"]}"'
             col += f'<rect x="{c * step:.1f}" y="{26 + r * step:.1f}" width="13.4" height="13.4" rx="2" {fill}/>'
-        body += f'<g class="w" style="animation-delay:{c * .018:.3f}s">{col}</g>'
+        body += col
     shown = [(n, p, c) for (n, p), c in zip(s["langs"], t["chart"] + [t["other"]]) if p > 0]
     x, lx, usable = 0.0, 0, 860 - 3 * max(0, len(shown) - 1)
     for n, p, c in shown:
@@ -279,9 +311,7 @@ def draw_activity(s, t, today):
         label = f'{n} {f"{p:.0f}" if p >= 1 else "<1"}%'
         body += f'<rect x="{lx}" y="191" width="12" height="12" rx="2" fill="{c}"/>' + text(lx + 19, 203, label, 17, t["ink"])
         lx += 46 + round(len(label) * 9.4)
-    css = ("@media (prefers-reduced-motion:no-preference){.w{animation:w .5s ease-out backwards}}"
-           "@keyframes w{from{opacity:0}}")
-    return svg(860, 214, f'{s["year"]} contributions in the last 12 months, and languages by size of public code', body, css)
+    return svg(860, 214, f'{s["year"]} contributions in the last 12 months, and languages by size of public code', body)
 
 
 # ---------------------------------------------------------------- README text

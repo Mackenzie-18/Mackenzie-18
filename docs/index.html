@@ -165,15 +165,14 @@
     <p class="credit">I made the interface. Server and prompt by <a href="https://github.com/dakshraheja123">dakshraheja123</a>.</p>
     <p class="go" data-project="Null-Delusions"><a class="link" href="https://github.com/Mackenzie-18/Null-Delusions">Source code</a></p>
   </div>
-  <div class="trace">
-    <p class="ask">Follow a message through the server:</p>
-    <div class="tabs" role="group" aria-label="Example message">
-      <button type="button" data-case="count" aria-pressed="true">“How many months contain the letter L?”</button>
-      <button type="button" data-case="broken" aria-pressed="false">The model returns broken code</button>
-      <button type="button" data-case="code" aria-pressed="false">“Write a function to reverse a string”</button>
+  <div class="talk">
+    <div class="tabs" id="asks" role="group" aria-label="Ask the chatbot"></div>
+    <div class="term">
+      <p class="title">null-delusions</p>
+      <div id="screen" role="log" aria-live="polite" aria-label="Chatbot output" tabindex="0"></div>
+      <form id="prompt"><label for="ask">You:</label><input id="ask" type="text" autocomplete="off" spellcheck="false" maxlength="120" placeholder="Type 1 to 6, or help"></form>
     </div>
-    <ol id="trace" aria-live="polite"></ol>
-    <p class="note">A walkthrough of the logic in <a href="https://github.com/Mackenzie-18/Null-Delusions/blob/master/main.py">main.py</a>. No AI model runs on this page.</p>
+    <p class="note">Real output from <a href="https://github.com/Mackenzie-18/Null-Delusions/blob/master/main.py">main.py</a> and Gemini<span id="recorded"></span>, replayed with the waiting shortened.</p>
   </div>
 </section>
 

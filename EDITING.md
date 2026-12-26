@@ -53,13 +53,20 @@ Each block under `projects` becomes one entry. `card` picks its picture:
 |---|---|
 | `photos` | Your own pictures in turn. Put 16:9 `.jpg` files in `scripts/photos/` and list them under `photos`. |
 | `strip` | Tall pictures side by side, without animation. Same settings as `photos`; about 276 × 720 pixels each. |
-| `pipeline` | The answer-checking steps in Null-Delusions |
+| `terminal` | Recorded Null-Delusions sessions. `sessions` picks which ones, counting from 0. |
 | `tree` | The search tree in the checkers engine |
 
 For a new project, `photos` is the one to use. It also needs `facts`: up to three numbers with a label.
 
 When a project is online, put its address in `live`. A **Live demo** link then appears here, and a button
 appears on the portfolio page.
+
+## The Null-Delusions terminals
+
+Both terminals replay `docs/terminal.json`, which holds real chatbot output. To record it again, run
+`scripts/record_terminal.py` on your own computer (its first lines explain how).
+
+**Never put a Gemini API key in this repository.** Everything here is public, so anyone could use your key.
 
 ## Contribution numbers
 

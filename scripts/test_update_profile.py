@@ -1,6 +1,7 @@
 """Checks for update_profile.py. Run with: python scripts/test_update_profile.py"""
 import datetime as dt
 import json
+import re
 import unittest
 import xml.etree.ElementTree as ET
 
@@ -43,6 +44,20 @@ class Images(unittest.TestCase):
 
     def test_special_characters_are_escaped(self):
         ET.fromstring(u.draw_header({**CFG, "name": "A <b> & \"c\""}, u.THEMES["dark"]))
+
+
+class Terminal(unittest.TestCase):
+    def test_sessions_fit_and_end_with_the_answer(self):
+        for run in json.loads((u.ROOT / "docs" / "terminal.json").read_text(encoding="utf-8"))["runs"]:
+            lines = u.session(run)
+            self.assertEqual((lines[0][0], lines[-1][0]), ("you", "answer"))
+            self.assertLessEqual(max(len(text) for _, text in lines), 88)
+
+    def test_no_api_key_is_published(self):
+        key = re.compile(rb"AIza[\w-]{30}|\bAQ\.[\w-]{30}")
+        for path in u.ROOT.rglob("*"):
+            if path.is_file() and ".git" not in path.relative_to(u.ROOT).parts:
+                self.assertIsNone(key.search(path.read_bytes()), path)
 
 
 class Readme(unittest.TestCase):

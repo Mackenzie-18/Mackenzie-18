@@ -35,10 +35,11 @@
     {
       "repo": "Null-Delusions",
       "title": "Null-Delusions",
-      "text": "A chat app that checks an AI model before trusting it. Code in a reply is parsed, failures are sent back, and answers that can be calculated are calculated. I made the interface; server and prompt by [dakshraheja123](https://github.com/dakshraheja123).",
+      "text": "A chat app that checks an AI model before trusting it. Code in a reply is parsed, failures are sent back, and answers that can be calculated are calculated. [Try its terminal](https://mackenzie-18.github.io/Mackenzie-18/#p2), which replays real output. I made the interface; server and prompt by [dakshraheja123](https://github.com/dakshraheja123).",
       "tags": ["Python", "FastAPI", "Gemini API"],
       "live": "",
-      "card": "pipeline"
+      "card": "terminal",
+      "sessions": [0, 3, 5]
     },
     {
       "repo": "Checkers-by-Dev18",
