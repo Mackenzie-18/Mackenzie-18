@@ -161,6 +161,29 @@ def draw_header(cfg, t):
     return svg(860, 280, f'{cfg["name"]}, {cfg["role"]}: {cfg["focus"]}', body, css)
 
 
+def facts(p, t):
+    """Up to three numbers under a picture."""
+    step, out = 860 / max(1, len(p["facts"])), ""
+    for i, (value, label) in enumerate(p["facts"]):
+        x = round(i * step, 1)
+        out += text(x, 492, value, 38, t["ink"], 'font-weight="600"', HEAD) + text(x, 520, label, 18, t["soft"])
+    return out
+
+
+def draw_strip(p, t):
+    """Tall slices side by side. A still picture, so the page keeps to three animations."""
+    shots, gap = p["photos"], 5
+    w, body = (860 - gap * (len(shots) - 1)) / len(shots), '<defs><clipPath id="c"><rect width="860" height="440" rx="6"/></clipPath></defs><g clip-path="url(#c)">'
+    for i, (name, label) in enumerate(shots):
+        x = round(i * (w + gap), 1)
+        raw = (ROOT / "scripts" / "photos" / f"{Path(name).name}.jpg").read_bytes()
+        body += (f'<svg x="{x}" width="{w:.1f}" height="440"><image width="100%" height="100%" preserveAspectRatio="xMidYMid slice" '
+                 f'href="data:image/jpeg;base64,{base64.b64encode(raw).decode()}"/></svg>'
+                 f'<rect x="{x}" y="396" width="{28 + len(label) * 11:.0f}" height="44" fill="#0c0e10"/>'
+                 + text(x + 14, 424, label, 19, "#eef1f3"))
+    return svg(860, 530, f'{p["title"]}: ' + ", ".join(label for _, label in shots), body + "</g>" + facts(p, t))
+
+
 def draw_photos(p, t):
     """Animation 2 of 3: real renders, one scene after another."""
     shots, secs = p["photos"], 5
@@ -173,10 +196,7 @@ def draw_photos(p, t):
                  f'<rect y="396" width="{34 + len(label) * 10.4:.0f}" height="44" fill="#0c0e10"/>'
                  + text(16, 424, label, 19, "#eef1f3") + "</g>")
     body += "</g>"
-    step = 860 / max(1, len(p["facts"]))
-    for i, (value, label) in enumerate(p["facts"]):
-        x = round(i * step, 1)
-        body += text(x, 492, value, 38, t["ink"], 'font-weight="600"', HEAD) + text(x, 520, label, 18, t["soft"])
+    body += facts(p, t)
     on, fade = 100 / n, 100 * .7 / total
     css = ("@media (prefers-reduced-motion:no-preference){"
            f".s{{opacity:0;animation:s {total}s linear infinite}}}}"
@@ -229,7 +249,7 @@ def draw_tree(p, t):
     return svg(860, 220, f'{p["title"]}: diagram of a search four moves deep with the best line highlighted', body)
 
 
-CARDS = {"photos": draw_photos, "pipeline": draw_pipeline, "tree": draw_tree}
+CARDS = {"photos": draw_photos, "pipeline": draw_pipeline, "tree": draw_tree, "strip": draw_strip}
 
 
 def draw_activity(s, t, today):

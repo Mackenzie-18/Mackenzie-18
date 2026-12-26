@@ -23,6 +23,16 @@
       "facts": [["567,810", "triangles"], ["167", "closed solid parts"], ["0", "imported models"]]
     },
     {
+      "repo": "the-fall",
+      "title": "The Fall",
+      "text": "A scroll-driven 3D history of physics. One apple falls through ten eras, ripens from green to red, and lands on Isaac Newton. Scenes you can control, and 42 formulas with every symbol explained. Made together with Agastya Gupta, and [first published here](https://github.com/AG-Silva-V/history-of-physics).",
+      "tags": ["JavaScript", "Three.js", "GSAP", "KaTeX", "Vite"],
+      "live": "https://mackenzie-18.github.io/the-fall/",
+      "card": "strip",
+      "photos": [["fall-ancient", "300 BCE"], ["fall-em", "1831"], ["fall-general", "1919"], ["fall-cosmology", "1965"], ["fall-finale", "1666"]],
+      "facts": [["10", "eras of physics"], ["42", "formulas"], ["1", "falling apple"]]
+    },
+    {
       "repo": "Null-Delusions",
       "title": "Null-Delusions",
       "text": "A chat app that checks an AI model before trusting it. Code in a reply is parsed, failures are sent back, and answers that can be calculated are calculated. I made the interface; server and prompt by [dakshraheja123](https://github.com/dakshraheja123).",
@@ -46,11 +56,11 @@
     { "repo": "My-Personal-Website", "text": "A first landing page.", "tags": "HTML, CSS and JavaScript", "year": 2020 }
   ],
   "toolkit": [
-    { "area": "3D graphics", "tools": "Three.js, WebGL", "used": "f22-raptor, and the model viewer on my site" },
-    { "area": "Interfaces", "tools": "JavaScript, HTML, CSS", "used": "Null-Delusions, f22-raptor, my site" },
+    { "area": "3D graphics", "tools": "Three.js, WebGL, GSAP", "used": "f22-raptor, The Fall, and the model viewer on my site" },
+    { "area": "Interfaces", "tools": "JavaScript, HTML, CSS", "used": "Null-Delusions, The Fall, f22-raptor, my site" },
     { "area": "Servers and AI", "tools": "Python, FastAPI, Gemini API", "used": "Null-Delusions" },
     { "area": "Algorithms", "tools": "Python, Pygame", "used": "Checkers engine" },
-    { "area": "Automation", "tools": "Git, GitHub Actions", "used": "This profile, tested and rebuilt daily" }
+    { "area": "Automation", "tools": "Git, GitHub Actions", "used": "This profile, tested and rebuilt daily, and publishing The Fall" }
   ],
   "chart_languages": ["JavaScript", "HTML", "Python", "CSS"],
   "blog_feed": ""

@@ -52,6 +52,7 @@ Each block under `projects` becomes one entry. `card` picks its picture:
 | `card` | Picture |
 |---|---|
 | `photos` | Your own pictures in turn. Put 16:9 `.jpg` files in `scripts/photos/` and list them under `photos`. |
+| `strip` | Tall pictures side by side, without animation. Same settings as `photos`; about 276 × 720 pixels each. |
 | `pipeline` | The answer-checking steps in Null-Delusions |
 | `tree` | The search tree in the checkers engine |
 

@@ -51,6 +51,8 @@ input[type=range]{accent-color:var(--accent);width:150px;height:28px}input[type=
 .tags,.credit,.sub{color:var(--soft);font-size:.95rem}
 .frame{aspect-ratio:16/8.2;overflow:hidden;border-radius:4px;background:var(--panel)}
 .frame img{width:100%;height:100%;object-fit:cover;display:block;transition:opacity .22s}
+.credit+.go{margin-top:12px}.scenes .note{margin-top:12px}
+.caption{margin-top:14px;min-height:1.6em}.caption b{font-weight:600}.caption span{color:var(--soft)}
 .tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .columns{display:grid;grid-template-columns:1fr 1fr;gap:44px 64px;margin-top:48px}
 .columns p{color:var(--soft);max-width:52ch}

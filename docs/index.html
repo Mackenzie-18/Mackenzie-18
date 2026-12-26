@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Mackenzie Fernandes, software developer</title>
-<meta name="description" content="Software developer building 3D graphics, AI tools and web apps. Selected work: a procedural F-22 in Three.js, a guarded AI chat, and a minimax checkers engine.">
+<meta name="description" content="Software developer building 3D graphics, AI tools and web apps. Selected work: a procedural F-22 in Three.js, a 3D history of physics, a guarded AI chat, and a minimax checkers engine.">
 <meta name="theme-color" content="#0c0e10">
 <link rel="canonical" href="https://mackenzie-18.github.io/Mackenzie-18/">
 <meta property="og:type" content="website">
@@ -19,7 +19,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230c0e10'/%3E%3Cpath d='M7 23V9l9 9 9-9v14' fill='none' stroke='%23ff7a3d' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Person","name":"Mackenzie Fernandes","jobTitle":"Software developer","url":"https://mackenzie-18.github.io/Mackenzie-18/","sameAs":["https://github.com/Mackenzie-18"],"knowsAbout":["Python","JavaScript","Three.js","WebGL","FastAPI","Gemini API"]}
+{"@context":"https://schema.org","@type":"Person","name":"Mackenzie Fernandes","jobTitle":"Software developer","url":"https://mackenzie-18.github.io/Mackenzie-18/","sameAs":["https://github.com/Mackenzie-18"],"knowsAbout":["Python","JavaScript","Three.js","WebGL","GSAP","FastAPI","Gemini API"]}
 </script>
 <script src="viewer.js" defer></script>
 <script src="app.js" defer></script>
@@ -119,6 +119,44 @@
 </section>
 
 <!-- ============ PROJECT 2 ============ -->
+<section class="project" id="the-fall" aria-labelledby="p5">
+  <div class="head">
+    <h2 id="p5">The Fall</h2>
+    <p>A scroll-driven 3D history of physics. One apple falls through ten eras, ripens from green to red, and lands on Isaac Newton.</p>
+    <p class="tags">JavaScript, Three.js, GSAP, KaTeX, Vite</p>
+    <p class="credit">Made together with Agastya Gupta. <a href="https://github.com/AG-Silva-V/history-of-physics">First published here</a>.</p>
+    <p class="go" data-project="the-fall"><a class="link" href="https://github.com/Mackenzie-18/the-fall">Source code</a></p>
+  </div>
+
+  <div class="scenes">
+    <div class="frame"><img src="img/fall-ancient.jpg" width="1280" height="720" loading="lazy" alt="A green apple floats in a stone bath while water spills into a glass"></div>
+    <p class="caption" aria-live="polite"><b>Ancient foundations</b> <span>Archimedes’ bath. The upward push equals the weight of the water spilled.</span></p>
+    <div class="tabs" role="group" aria-label="Year">
+      <button type="button" data-img="fall-ancient" data-alt="A green apple floats in a stone bath while water spills into a glass" data-title="Ancient foundations" data-note="Archimedes’ bath. The upward push equals the weight of the water spilled." aria-pressed="true">300 BCE</button>
+      <button type="button" data-img="fall-revolution" data-alt="Apples fall beside a leaning tower, further apart each moment" data-title="The Scientific Revolution" data-note="Galileo’s tower. The gaps between flashes grow 1 : 3 : 5 : 7." aria-pressed="false">1589</button>
+      <button type="button" data-img="fall-thermo" data-alt="An apple in thermal colours, filled with moving molecules" data-title="Heat and Thermodynamics" data-note="Thermal vision. Raise the temperature and the molecules speed up." aria-pressed="false">1824</button>
+      <button type="button" data-img="fall-em" data-alt="An apple with field lines leaves a copper coil" data-title="Electricity, Magnetism and Light" data-note="A magnetic apple drops through a coil. Open the coil and the braking stops." aria-pressed="false">1831</button>
+      <button type="button" data-img="fall-xray" data-alt="A beam crosses a glowing crystal lattice beside the apple" data-title="X-rays and Diffraction" data-note="X-rays reflect from a crystal’s planes, which is Bragg’s law." aria-pressed="false">1895</button>
+      <button type="button" data-img="fall-special" data-alt="A red apple and a younger green one on a spacetime diagram" data-title="Special Relativity" data-note="Twin apples. The one that travels near light speed ripens less." aria-pressed="false">1905</button>
+      <button type="button" data-img="fall-quantum" data-alt="Waves from two slits form bright bands on a screen" data-title="Quantum Mechanics" data-note="The double slit. Close one slit and the fringes disappear." aria-pressed="false">1913</button>
+      <button type="button" data-img="fall-general" data-alt="An apple inside a glowing ring of bent starlight" data-title="General Relativity and Gravity" data-note="Move the mass and the Einstein ring breaks into arcs." aria-pressed="false">1919</button>
+      <button type="button" data-img="fall-nuclear" data-alt="An apple splits in two around a flash, releasing neutrons" data-title="Nuclear and Particle Physics" data-note="Fire a neutron to set off a chain reaction." aria-pressed="false">1938</button>
+      <button type="button" data-img="fall-cosmology" data-alt="A ripe apple among hundreds of galaxies" data-title="Cosmology" data-note="Stretch space forwards, or rewind it towards the Big Bang." aria-pressed="false">1965</button>
+      <button type="button" data-img="fall-finale" data-alt="A red apple taps a silhouetted Newton on the head at dusk" data-title="Woolsthorpe Manor" data-note="The apple, now red, lands on Isaac Newton." aria-pressed="false">1666</button>
+    </div>
+    <p class="note">Pictures from the site. The controls are in the live demo.</p>
+  </div>
+
+  <div class="columns">
+    <dl class="facts">
+      <div><dt>Eras of physics</dt><dd>10</dd></div>
+      <div><dt>Formulas, each symbol explained</dt><dd>42</dd></div>
+      <div><dt>3D canvas for the whole story</dt><dd>1</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- ============ PROJECT 3 ============ -->
 <section class="project" aria-labelledby="p2">
   <div class="head">
     <h2 id="p2">Null-Delusions</h2>
@@ -139,7 +177,7 @@
   </div>
 </section>
 
-<!-- ============ PROJECT 3 ============ -->
+<!-- ============ PROJECT 4 ============ -->
 <section class="project" aria-labelledby="p3">
   <div class="head">
     <h2 id="p3">Checkers engine</h2>

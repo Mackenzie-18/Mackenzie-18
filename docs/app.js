@@ -24,19 +24,22 @@ const mark = () => {
 };
 addEventListener('scroll', mark, { passive: true }); mark();
 
-/* ---------- F-22 scenes ---------- */
+/* ---------- Scene pictures: F-22 and The Fall ---------- */
 const ALT = { sunset: 'Rear view on the runway at sunset with afterburner', night: 'Front view in rain at night on a wet ramp', 'hard-turn': 'Hard turn at altitude with vapour over the wings',
   hangar: 'The aircraft in a hangar', cockpit: 'Open canopy with pilot and ejection seat', 'weapon-bays': 'Open weapon bays seen from low at the side', 'how-it-is-built': 'Wireframe at the tail, clay in the middle, finished paint at the nose' };
-const shots = $$('[data-img]'), scene = $('#scene'); let want = '';
-shots.forEach(b => {
-  const src = `img/${b.dataset.img}.jpg`;
-  b.addEventListener('pointerenter', () => { new Image().src = src; }, { once: true });
-  b.addEventListener('click', async () => {
-    press(shots, b); want = src; const next = new Image(); next.src = src;
-    try { await next.decode(); } catch { return; }
-    if (want !== src) return;
-    scene.style.opacity = 0;
-    setTimeout(() => { if (want === src) { scene.src = src; scene.alt = ALT[b.dataset.img]; scene.style.opacity = 1; } }, still ? 0 : 200);
+$$('.scenes').forEach(box => {
+  const shots = [...box.querySelectorAll('[data-img]')], scene = box.querySelector('img'), caption = box.querySelector('.caption'); let want = '';
+  shots.forEach(b => {
+    const src = `img/${b.dataset.img}.jpg`;
+    b.addEventListener('pointerenter', () => { new Image().src = src; }, { once: true });
+    b.addEventListener('click', async () => {
+      press(shots, b); want = src; const next = new Image(); next.src = src;
+      if (caption) { caption.children[0].textContent = b.dataset.title; caption.children[1].textContent = b.dataset.note; }
+      try { await next.decode(); } catch { return; }
+      if (want !== src) return;
+      scene.style.opacity = 0;
+      setTimeout(() => { if (want === src) { scene.src = src; scene.alt = b.dataset.alt || ALT[b.dataset.img]; scene.style.opacity = 1; } }, still ? 0 : 200);
+    });
   });
 });
 $$('#rounds li').forEach((li, i) => { const bar = el('i'); bar.style.setProperty('--n', li.dataset.n); bar.style.setProperty('--i', i); li.prepend(bar); });
