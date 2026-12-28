@@ -69,7 +69,7 @@ A minimax opponent that searches four moves ahead, written in Python with Pygame
 - Last pushed to [the-fall](https://github.com/Mackenzie-18/the-fall) · 26 Dec 2026
 - Created something in [the-fall](https://github.com/Mackenzie-18/the-fall) · 26 Dec 2026
 - Last pushed to [Null-Delusions](https://github.com/Mackenzie-18/Null-Delusions) · 26 Dec 2026
-- Last pushed to [f22-raptor](https://github.com/Mackenzie-18/f22-raptor) · 24 Dec 2026
+- Created something in [Null-Delusions](https://github.com/Mackenzie-18/Null-Delusions) · 26 Dec 2026
 
 <!-- ACTIVITY:END -->
 
@@ -119,5 +119,5 @@ A tested Python script with no dependencies redraws the images and lists every d
 </details>
 
 <!-- UPDATED:START (automatic) -->
-<sub>Updated 27 Dec 2026 by GitHub Actions</sub>
+<sub>Updated 28 Dec 2026 by GitHub Actions</sub>
 <!-- UPDATED:END -->
