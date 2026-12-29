@@ -99,7 +99,7 @@ A minimax opponent that searches four moves ahead, written in Python with Pygame
 |---|---|
 | Contributions, last 12 months | 29 |
 | Contributions, all time | 52 |
-| Current streak | 2 |
+| Current streak | 0 |
 | Longest streak | 3 |
 | Public repositories | 9 |
 | JavaScript | 78.0% of public code |
@@ -119,5 +119,5 @@ A tested Python script with no dependencies redraws the images and lists every d
 </details>
 
 <!-- UPDATED:START (automatic) -->
-<sub>Updated 28 Dec 2026 by GitHub Actions</sub>
+<sub>Updated 29 Dec 2026 by GitHub Actions</sub>
 <!-- UPDATED:END -->
